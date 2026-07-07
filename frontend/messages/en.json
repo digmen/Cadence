@@ -113,6 +113,46 @@
     "loading": "Loading…",
     "connectedCount": "{count} connected"
   },
+  "compose": {
+    "title": "New post",
+    "placeholder": "What do you want to share?",
+    "accounts": "Publish to",
+    "noAccounts": "Connect an account below to start publishing.",
+    "now": "Now",
+    "schedule": "Schedule",
+    "submitNow": "Publish now",
+    "submitSchedule": "Schedule post",
+    "publishing": "Publishing…",
+    "charsLeft": "{count} left",
+    "errorText": "Write something first.",
+    "errorAccounts": "Select at least one account.",
+    "errorGeneric": "Could not create the post."
+  },
+  "posts": {
+    "title": "Recent posts",
+    "empty": "No posts yet — write your first one above.",
+    "view": "View post",
+    "scheduledFor": "Scheduled for {time}",
+    "status": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "publishing": "Publishing",
+      "published": "Published",
+      "failed": "Failed"
+    }
+  },
+  "bluesky": {
+    "title": "Connect Bluesky",
+    "identifier": "Handle or email",
+    "identifierPlaceholder": "name.bsky.social",
+    "appPassword": "App password",
+    "appPasswordPlaceholder": "xxxx-xxxx-xxxx-xxxx",
+    "hint": "Create an app password on Bluesky: Settings → App Passwords.",
+    "connect": "Connect",
+    "connecting": "Connecting…",
+    "cancel": "Cancel",
+    "error": "Could not connect. Check your handle and app password."
+  },
   "footer": {
     "privacy": "Privacy Policy & Terms of Service",
     "by": "by",

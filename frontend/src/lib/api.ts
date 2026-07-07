@@ -42,6 +42,25 @@ export interface PlatformSearchResult {
   cached: boolean;
 }
 
+export type PostStatus = 'draft' | 'scheduled' | 'publishing' | 'published' | 'failed';
+
+export interface PostTargetView {
+  id: string;
+  platform: string;
+  status: PostStatus;
+  externalUrl: string | null;
+  error: string | null;
+  publishedAt: string | null;
+}
+export interface PostView {
+  id: string;
+  text: string;
+  status: PostStatus;
+  scheduledAt: string | null;
+  createdAt: string;
+  targets: PostTargetView[];
+}
+
 export class ApiError extends Error {
   constructor(
     public status: number,
@@ -87,11 +106,19 @@ export const api = {
   listAccounts: () => request<SocialAccount[]>('/accounts'),
   availablePlatforms: () => request<AvailablePlatform[]>('/accounts/available'),
   connect: (platform: string) =>
-    request<{ mode: string; connection?: SocialAccount; authorizationUrl?: string }>('/accounts/connect', {
-      method: 'POST',
-      body: JSON.stringify({ platform }),
-    }),
+    request<{ mode: string; connection?: SocialAccount; authorizationUrl?: string; platform?: string }>(
+      '/accounts/connect',
+      { method: 'POST', body: JSON.stringify({ platform }) },
+    ),
+  connectBluesky: (body: { identifier: string; appPassword: string }) =>
+    request<SocialAccount>('/accounts/bluesky/connect', { method: 'POST', body: JSON.stringify(body) }),
   disconnect: (id: string) => request<{ ok: boolean }>(`/accounts/${id}`, { method: 'DELETE' }),
+
+  // ── Posts ──
+  listPosts: () => request<PostView[]>('/posts'),
+  createPost: (body: { text: string; connectionIds: string[]; scheduledAt?: string; publishNow?: boolean }) =>
+    request<PostView>('/posts', { method: 'POST', body: JSON.stringify(body) }),
+  publishPost: (id: string) => request<PostView>(`/posts/${id}/publish`, { method: 'POST' }),
 
   // ── Search (HTTP QUERY method) ──
   searchPlatforms: (criteria: { q?: string; platforms?: string[]; limit?: number }) =>

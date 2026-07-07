@@ -21,7 +21,7 @@ describe('LocaleSwitcher', () => {
     expect(ru).toHaveAttribute('aria-pressed', 'false');
 
     await userEvent.click(ru);
-    expect(replace).toHaveBeenCalledWith('/login', { locale: 'ru' });
+    expect(replace).toHaveBeenCalledWith('/login', { locale: 'ru', scroll: false });
   });
 
   it('does not switch when clicking the current locale', async () => {

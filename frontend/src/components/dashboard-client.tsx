@@ -6,6 +6,9 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { api, ApiError } from '@/lib/api';
 import { PLATFORM_GLYPHS, SearchIcon, CheckIcon, PlusIcon, CloseIcon } from './icons';
+import { Composer } from './composer';
+import { PostsList } from './posts-list';
+import { BlueskyConnect } from './bluesky-connect';
 import styles from './dashboard.module.css';
 
 export function DashboardClient() {
@@ -13,12 +16,12 @@ export function DashboardClient() {
   const router = useRouter();
   const qc = useQueryClient();
   const [search, setSearch] = useState('');
+  const [showBluesky, setShowBluesky] = useState(false);
 
   const me = useQuery({ queryKey: ['me'], queryFn: api.me, retry: false });
   const available = useQuery({ queryKey: ['available'], queryFn: api.availablePlatforms, enabled: me.isSuccess });
   const accounts = useQuery({ queryKey: ['accounts'], queryFn: api.listAccounts, enabled: me.isSuccess });
 
-  // Platform search via the HTTP QUERY method.
   const results = useQuery({
     queryKey: ['search', search],
     queryFn: () => api.searchPlatforms({ q: search, limit: 20 }),
@@ -49,7 +52,7 @@ export function DashboardClient() {
 
   const searchIds = new Set(results.data?.results.map((r) => r.id));
   const platforms = (available.data ?? []).filter((p) => !search || searchIds.has(p.id));
-  const connectedCount = accounts.data?.length ?? 0;
+  const connectedAccounts = accounts.data ?? [];
 
   return (
     <section className={styles.wrap}>
@@ -57,7 +60,8 @@ export function DashboardClient() {
         <div>
           <h1 className={styles.title}>{t('title')}</h1>
           <p className={styles.subtitle}>
-            {t('subtitle')} <span className={styles.count}>{t('connectedCount', { count: connectedCount })}</span>
+            {t('subtitle')}{' '}
+            <span className={styles.count}>{t('connectedCount', { count: connectedAccounts.length })}</span>
           </p>
         </div>
         <button type="button" className="btn btn--secondary" onClick={logout}>
@@ -65,6 +69,13 @@ export function DashboardClient() {
         </button>
       </header>
 
+      {/* Composer */}
+      <Composer accounts={connectedAccounts} />
+
+      {/* Bluesky connect form */}
+      {showBluesky && <BlueskyConnect onDone={() => setShowBluesky(false)} />}
+
+      {/* Accounts */}
       <div className={styles.searchWrap}>
         <SearchIcon width={18} height={18} className={styles.searchIcon} />
         <input
@@ -83,7 +94,8 @@ export function DashboardClient() {
         <ul className={styles.grid}>
           {platforms.map((p) => {
             const Glyph = PLATFORM_GLYPHS[p.id];
-            const conn = accounts.data?.find((a) => a.platform === p.id);
+            const conn = connectedAccounts.find((a) => a.platform === p.id);
+            const isBluesky = p.id === 'bluesky';
             return (
               <li key={p.id} className={`${styles.item} ${conn ? styles.itemActive : ''}`}>
                 <div className={styles.itemHead}>
@@ -109,6 +121,14 @@ export function DashboardClient() {
                   >
                     <CloseIcon width={16} height={16} /> {t('disconnect')}
                   </button>
+                ) : isBluesky ? (
+                  <button
+                    type="button"
+                    className="btn btn--primary btn--block"
+                    onClick={() => setShowBluesky(true)}
+                  >
+                    <PlusIcon width={16} height={16} /> {t('connect')}
+                  </button>
                 ) : (
                   <button
                     type="button"
@@ -124,6 +144,9 @@ export function DashboardClient() {
           })}
         </ul>
       )}
+
+      {/* Posts */}
+      <PostsList />
     </section>
   );
 }

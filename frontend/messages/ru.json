@@ -113,6 +113,46 @@
     "loading": "Загрузка…",
     "connectedCount": "{count} подключено"
   },
+  "compose": {
+    "title": "Новый пост",
+    "placeholder": "Чем хотите поделиться?",
+    "accounts": "Опубликовать в",
+    "noAccounts": "Подключите аккаунт ниже, чтобы начать публиковать.",
+    "now": "Сейчас",
+    "schedule": "По расписанию",
+    "submitNow": "Опубликовать сейчас",
+    "submitSchedule": "Запланировать",
+    "publishing": "Публикуем…",
+    "charsLeft": "осталось {count}",
+    "errorText": "Сначала напишите текст.",
+    "errorAccounts": "Выберите хотя бы один аккаунт.",
+    "errorGeneric": "Не удалось создать пост."
+  },
+  "posts": {
+    "title": "Недавние посты",
+    "empty": "Постов пока нет — напишите первый выше.",
+    "view": "Открыть пост",
+    "scheduledFor": "Запланировано на {time}",
+    "status": {
+      "draft": "Черновик",
+      "scheduled": "Запланировано",
+      "publishing": "Публикуется",
+      "published": "Опубликовано",
+      "failed": "Ошибка"
+    }
+  },
+  "bluesky": {
+    "title": "Подключить Bluesky",
+    "identifier": "Handle или email",
+    "identifierPlaceholder": "name.bsky.social",
+    "appPassword": "App-пароль",
+    "appPasswordPlaceholder": "xxxx-xxxx-xxxx-xxxx",
+    "hint": "Создайте app-пароль в Bluesky: Settings → App Passwords.",
+    "connect": "Подключить",
+    "connecting": "Подключаем…",
+    "cancel": "Отмена",
+    "error": "Не удалось подключить. Проверьте handle и app-пароль."
+  },
   "footer": {
     "privacy": "Политика конфиденциальности и условия использования",
     "by": "от",
