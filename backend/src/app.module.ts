@@ -16,10 +16,13 @@ import { HealthModule } from './health/health.module';
 import { AuthModule } from './auth/auth.module';
 import { SearchModule } from './search/search.module';
 import { GrpcModule } from './grpc/grpc.module';
+import { AccountsModule } from './accounts/accounts.module';
+import { CryptoModule } from './common/crypto/crypto.module';
 
 @Module({
   imports: [
     AppConfigModule,
+    CryptoModule,
     PrismaModule,
     RedisModule,
     I18nModule.forRoot({
@@ -36,6 +39,7 @@ import { GrpcModule } from './grpc/grpc.module';
     AuthModule,
     SearchModule,
     GrpcModule,
+    AccountsModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
