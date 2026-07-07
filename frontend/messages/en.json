@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "title": "PostPost — Publish to every social network from one place",
+    "description": "Connect your social accounts, schedule posts across every platform, and grow your audience in minutes. Instagram, X, LinkedIn, TikTok, YouTube, Facebook, Threads and Bluesky in one platform.",
+    "ogAlt": "PostPost — one dashboard for every social channel"
+  },
+  "nav": {
+    "publish": "Publish",
+    "login": "Log in",
+    "register": "Sign up",
+    "dashboard": "Dashboard",
+    "language": "Language"
+  },
+  "landing": {
+    "hero": {
+      "kicker": "Start fast",
+      "title": "Publish everywhere from one dashboard",
+      "subtitle": "Connect your social accounts, schedule posts across all platforms, and start growing your audience in minutes.",
+      "ctaPrimary": "Get started",
+      "ctaSecondary": "Log in"
+    },
+    "channels": {
+      "title": "Manage all your channels",
+      "body": "Instagram, X, LinkedIn, TikTok, YouTube, Facebook, Threads, Bluesky and more — all within a single platform."
+    },
+    "workflows": {
+      "title": "One platform, every workflow",
+      "body": "Create and schedule posts right from the dashboard, push content through the API, or let AI agents handle publishing over MCP.",
+      "item1Title": "Dashboard",
+      "item1Body": "Compose and schedule visually.",
+      "item2Title": "API",
+      "item2Body": "Automate publishing from your own tools.",
+      "item3Title": "AI agents (MCP)",
+      "item3Body": "Delegate posting to AI agents."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": "Which social networks are supported?",
+      "a1": "Instagram, X, LinkedIn, TikTok, YouTube, Facebook, Threads and Bluesky, with more on the way.",
+      "q2": "Can AI agents publish for me?",
+      "a2": "Yes — agents can manage publishing through MCP, and you can also push content via the API.",
+      "q3": "Is scheduling included?",
+      "a3": "Yes. Create and schedule posts across every connected platform from one dashboard."
+    }
+  },
+  "auth": {
+    "loginTitle": "Log in",
+    "registerTitle": "Create your account",
+    "email": "Email",
+    "emailPlaceholder": "Enter your email address",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "name": "Name",
+    "namePlaceholder": "Your name (optional)",
+    "loginButton": "Log in",
+    "registerButton": "Sign up",
+    "or": "or",
+    "continueWith": "Continue with {provider}",
+    "noAccount": "Don't have an account? Sign up!",
+    "haveAccount": "Already have an account? Log in.",
+    "loading": "Please wait…",
+    "errorInvalid": "Invalid email or password.",
+    "errorTaken": "An account with this email already exists.",
+    "errorGeneric": "Something went wrong. Please try again.",
+    "providerDisabled": "This provider isn't configured yet."
+  },
+  "dashboard": {
+    "title": "Connected accounts",
+    "subtitle": "Connect the networks you want to publish to.",
+    "connect": "Connect",
+    "connected": "Connected",
+    "disconnect": "Disconnect",
+    "demoBadge": "Demo",
+    "empty": "No accounts connected yet.",
+    "searchTitle": "Find a platform",
+    "searchPlaceholder": "Search platforms…",
+    "logout": "Log out",
+    "loading": "Loading…"
+  },
+  "footer": {
+    "privacy": "Privacy Policy & Terms of Service",
+    "by": "by",
+    "brand": "Tactical Launch"
+  }
+}

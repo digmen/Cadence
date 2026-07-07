@@ -1,0 +1,25 @@
+.group {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.item {
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 600;
+  padding: 0.3rem 0.55rem;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  cursor: pointer;
+}
+.item:hover {
+  background: var(--surface-2);
+}
+
+.active {
+  background: var(--fg);
+  color: var(--bg);
+}

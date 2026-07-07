@@ -45,6 +45,8 @@ async function bootstrap(): Promise<void> {
   await app.register(cors, {
     origin: process.env.WEB_ORIGIN ?? 'http://localhost:3000',
     credentials: true,
+    // Include the custom QUERY method so its CORS preflight succeeds.
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS', 'QUERY'],
   });
   await app.register(cookie);
 

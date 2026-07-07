@@ -1,0 +1,175 @@
+/* ── Design tokens ────────────────────────────────────────────────────────────
+   Black & white, minimalist. Light by default, dark via prefers-color-scheme. */
+:root {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #6b6b6b;
+  --border: #e6e6e6;
+  --surface: #fafafa;
+  --surface-2: #f2f2f2;
+  --accent: #0a0a0a;
+  --accent-fg: #ffffff;
+
+  /* Fluid type scale (min .. max across viewport) */
+  --step--1: clamp(0.83rem, 0.78rem + 0.2vw, 0.94rem);
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.13rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.6rem);
+  --step-2: clamp(1.5rem, 1.3rem + 1vw, 2.3rem);
+  --step-3: clamp(2rem, 1.6rem + 2vw, 3.3rem);
+
+  /* Fluid spacing */
+  --space-2xs: clamp(0.25rem, 0.2rem + 0.2vw, 0.4rem);
+  --space-xs: clamp(0.5rem, 0.45rem + 0.3vw, 0.75rem);
+  --space-s: clamp(0.75rem, 0.65rem + 0.5vw, 1.1rem);
+  --space-m: clamp(1.2rem, 1rem + 1vw, 2rem);
+  --space-l: clamp(2rem, 1.6rem + 2vw, 3.5rem);
+  --space-xl: clamp(3rem, 2.4rem + 3vw, 6rem);
+
+  --radius: 10px;
+  --maxw: 72rem;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial,
+    sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0a0a;
+    --fg: #f5f5f5;
+    --muted: #9a9a9a;
+    --border: #262626;
+    --surface: #141414;
+    --surface-2: #1c1c1c;
+    --accent: #f5f5f5;
+    --accent-fg: #0a0a0a;
+  }
+}
+/* Explicit theme override wins in both directions. */
+:root[data-theme='light'] {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #6b6b6b;
+  --border: #e6e6e6;
+  --surface: #fafafa;
+  --surface-2: #f2f2f2;
+  --accent: #0a0a0a;
+  --accent-fg: #ffffff;
+}
+:root[data-theme='dark'] {
+  --bg: #0a0a0a;
+  --fg: #f5f5f5;
+  --muted: #9a9a9a;
+  --border: #262626;
+  --surface: #141414;
+  --surface-2: #1c1c1c;
+  --accent: #f5f5f5;
+  --accent-fg: #0a0a0a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Layout primitives ── */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--space-m);
+}
+
+.stack > * + * {
+  margin-block-start: var(--space-s);
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  padding: var(--space-xs) var(--space-m);
+  border-radius: var(--radius);
+  border: 1px solid var(--fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: var(--fg);
+  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+.btn:hover {
+  text-decoration: none;
+}
+.btn--primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+}
+.btn--primary:hover {
+  opacity: 0.88;
+}
+.btn--ghost:hover {
+  background: var(--surface-2);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn--block {
+  width: 100%;
+}
