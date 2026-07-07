@@ -74,6 +74,16 @@ export class AuthController {
     return { ok: true };
   }
 
+  /** Which OAuth providers are configured — the frontend uses this to show/hide buttons. */
+  @Get('providers')
+  providers() {
+    return {
+      google: this.config.googleEnabled,
+      github: this.config.githubEnabled,
+      facebook: this.config.facebookEnabled,
+    };
+  }
+
   @Get('me')
   @UseGuards(JwtAuthGuard)
   async me(@CurrentUser() current: AuthUser) {
