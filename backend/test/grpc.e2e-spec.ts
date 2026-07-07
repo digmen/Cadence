@@ -5,17 +5,26 @@ import * as grpc from '@grpc/grpc-js';
 import * as protoLoader from '@grpc/proto-loader';
 import { AppModule } from '../src/app.module';
 import { getProtoPath } from '../src/grpc/proto-path';
+import { PrismaService } from '../src/prisma/prisma.service';
+import { CryptoService } from '../src/common/crypto/crypto.service';
 
 const GRPC_ADDR = '127.0.0.1:50055';
 
 interface PublisherClient extends grpc.Client {
   SchedulePost(req: unknown, cb: (err: grpc.ServiceError | null, res: { jobId: string; status: string }) => void): void;
-  GetStatus(req: unknown, cb: (err: grpc.ServiceError | null, res: { jobId: string; status: string }) => void): void;
+  GetStatus(
+    req: unknown,
+    cb: (err: grpc.ServiceError | null, res: { jobId: string; status: string; detail: string }) => void,
+  ): void;
 }
 
+/** Requires Postgres + Redis (docker compose up -d). */
 describe('gRPC Publisher (e2e)', () => {
   let app: NestFastifyApplication;
   let client: PublisherClient;
+  let prisma: PrismaService;
+  const email = `grpc_${Date.now()}@cadence.test`;
+  let userId = '';
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
@@ -27,6 +36,21 @@ describe('gRPC Publisher (e2e)', () => {
     await app.init();
     await app.startAllMicroservices();
 
+    prisma = app.get(PrismaService);
+    const crypto = app.get(CryptoService);
+    const user = await prisma.user.create({ data: { email } });
+    userId = user.id;
+    await prisma.socialConnection.create({
+      data: {
+        userId,
+        platform: 'x',
+        externalAccountId: 'demo',
+        displayName: 'Demo',
+        accessTokenEncrypted: crypto.encrypt('demo-token'),
+        scopes: [],
+      },
+    });
+
     const def = protoLoader.loadSync(getProtoPath(), { keepCase: false, defaults: true });
     const proto = grpc.loadPackageDefinition(def) as unknown as {
       publisher: { Publisher: new (a: string, c: grpc.ChannelCredentials) => PublisherClient };
@@ -36,25 +60,25 @@ describe('gRPC Publisher (e2e)', () => {
 
   afterAll(async () => {
     client?.close();
+    await prisma.user.deleteMany({ where: { email } });
     await app.close();
   });
 
-  it('SchedulePost returns a job id and scheduled status', async () => {
+  it('SchedulePost creates a real post and returns its id + status', async () => {
     const res = await new Promise<{ jobId: string; status: string }>((resolve, reject) => {
       client.SchedulePost(
-        { userId: 'u1', platforms: ['x', 'bluesky'], content: 'hello', scheduledAt: new Date().toISOString() },
+        { userId, platforms: ['x'], content: 'hello from grpc', scheduledAt: '' },
         (err, r) => (err ? reject(err) : resolve(r)),
       );
     });
-    expect(res.status).toBe('scheduled');
-    expect(res.jobId).toMatch(/[0-9a-f-]{36}/);
-  });
+    // The 'x' platform uses a stub connector, so publishing fails deterministically (no network).
+    expect(res.jobId).toMatch(/.+/);
+    expect(res.status).toBe('failed');
 
-  it('GetStatus echoes the job id', async () => {
-    const res = await new Promise<{ jobId: string; status: string }>((resolve, reject) => {
-      client.GetStatus({ jobId: 'job-123' }, (err, r) => (err ? reject(err) : resolve(r)));
+    const status = await new Promise<{ jobId: string; status: string; detail: string }>((resolve, reject) => {
+      client.GetStatus({ jobId: res.jobId }, (err, r) => (err ? reject(err) : resolve(r)));
     });
-    expect(res.jobId).toBe('job-123');
-    expect(res.status).toBe('scheduled');
+    expect(status.jobId).toBe(res.jobId);
+    expect(status.detail).toContain('x:');
   });
 });

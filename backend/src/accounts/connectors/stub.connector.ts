@@ -1,5 +1,10 @@
 import type { Platform } from '@prisma/client';
-import type { OAuthTokens, PublishPayload, SocialConnector } from './social-connector.interface';
+import type {
+  OAuthTokens,
+  PublishPayload,
+  PublishResult,
+  SocialConnector,
+} from './social-connector.interface';
 
 /**
  * Reference/stub connector used for every platform until a real one is written.
@@ -29,7 +34,7 @@ export class StubConnector implements SocialConnector {
     );
   }
 
-  publish(_tokens: OAuthTokens, _payload: PublishPayload): Promise<{ externalId: string }> {
+  publish(_tokens: OAuthTokens, _payload: PublishPayload): Promise<PublishResult> {
     return Promise.reject(
       new Error(`${this.platform} publishing is not implemented yet. See ${this.docsUrl}`),
     );

@@ -1,9 +1,10 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import type { Platform, SocialConnection } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CryptoService } from '../common/crypto/crypto.service';
 import { ConnectorRegistry } from './connectors/connector.registry';
+import type { OAuthTokens } from './connectors/social-connector.interface';
 import { PLATFORMS } from '../common/platforms';
 
 export interface SafeConnection {
@@ -70,8 +71,16 @@ export class AccountsService {
     userId: string,
     platform: Platform,
     displayName?: string,
-  ): Promise<{ mode: 'oauth'; authorizationUrl: string } | { mode: 'demo'; connection: SafeConnection }> {
+  ): Promise<
+    | { mode: 'oauth'; authorizationUrl: string }
+    | { mode: 'credentials'; platform: Platform }
+    | { mode: 'demo'; connection: SafeConnection }
+  > {
     const connector = this.registry.get(platform);
+    // Password-auth connectors (e.g. Bluesky) are connected via their own credentials endpoint.
+    if (typeof connector.connectWithPassword === 'function') {
+      return { mode: 'credentials', platform };
+    }
     if (connector.isConfigured()) {
       const state = `${userId}:${randomUUID()}`;
       return { mode: 'oauth', authorizationUrl: connector.getAuthorizationUrl(state) };
@@ -97,6 +106,76 @@ export class AccountsService {
       },
     });
     return { mode: 'demo', connection: this.toSafe(connection) };
+  }
+
+  /** Connect a real Bluesky account via handle + app password (AT Protocol). */
+  async connectBluesky(userId: string, identifier: string, appPassword: string): Promise<SafeConnection> {
+    const connector = this.registry.get('bluesky');
+    if (!connector.connectWithPassword) {
+      throw new BadRequestException('Bluesky connector is unavailable.');
+    }
+    let tokens: OAuthTokens;
+    try {
+      tokens = await connector.connectWithPassword(identifier, appPassword);
+    } catch (err) {
+      throw new UnauthorizedException((err as Error).message || 'Bluesky authentication failed.');
+    }
+    const displayName = tokens.displayName ? `@${tokens.displayName}` : null;
+    const connection = await this.prisma.socialConnection.upsert({
+      where: {
+        userId_platform_externalAccountId: {
+          userId,
+          platform: 'bluesky',
+          externalAccountId: tokens.externalAccountId,
+        },
+      },
+      update: {
+        displayName,
+        accessTokenEncrypted: this.crypto.encrypt(tokens.accessToken),
+        refreshTokenEncrypted: tokens.refreshToken ? this.crypto.encrypt(tokens.refreshToken) : null,
+      },
+      create: {
+        userId,
+        platform: 'bluesky',
+        externalAccountId: tokens.externalAccountId,
+        displayName,
+        accessTokenEncrypted: this.crypto.encrypt(tokens.accessToken),
+        refreshTokenEncrypted: tokens.refreshToken ? this.crypto.encrypt(tokens.refreshToken) : null,
+        scopes: [],
+      },
+    });
+    return this.toSafe(connection);
+  }
+
+  /** Load a connection and decrypt its tokens for publishing. Scoped to the owner. */
+  async getPublishContext(
+    userId: string,
+    connectionId: string,
+  ): Promise<{ platform: Platform; tokens: OAuthTokens }> {
+    const conn = await this.prisma.socialConnection.findFirst({ where: { id: connectionId, userId } });
+    if (!conn) throw new NotFoundException('Connection not found');
+    return {
+      platform: conn.platform,
+      tokens: {
+        externalAccountId: conn.externalAccountId,
+        displayName: conn.displayName ?? undefined,
+        accessToken: this.crypto.decrypt(conn.accessTokenEncrypted),
+        refreshToken: conn.refreshTokenEncrypted ? this.crypto.decrypt(conn.refreshTokenEncrypted) : undefined,
+      },
+    };
+  }
+
+  /** Persist tokens a connector rotated while publishing (re-encrypted). */
+  async persistRotatedTokens(
+    connectionId: string,
+    updated: { accessToken?: string; refreshToken?: string },
+  ): Promise<void> {
+    const data: { accessTokenEncrypted?: string; refreshTokenEncrypted?: string } = {};
+    if (updated.accessToken) data.accessTokenEncrypted = this.crypto.encrypt(updated.accessToken);
+    if (updated.refreshToken) data.refreshTokenEncrypted = this.crypto.encrypt(updated.refreshToken);
+    if (Object.keys(data).length > 0) {
+      await this.prisma.socialConnection.update({ where: { id: connectionId }, data });
+    }
   }
 
   async disconnect(userId: string, id: string): Promise<void> {

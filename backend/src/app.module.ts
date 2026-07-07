@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
+import { ScheduleModule } from '@nestjs/schedule';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import {
   AcceptLanguageResolver,
@@ -17,6 +18,7 @@ import { AuthModule } from './auth/auth.module';
 import { SearchModule } from './search/search.module';
 import { GrpcModule } from './grpc/grpc.module';
 import { AccountsModule } from './accounts/accounts.module';
+import { PostsModule } from './posts/posts.module';
 import { CryptoModule } from './common/crypto/crypto.module';
 
 @Module({
@@ -35,11 +37,13 @@ import { CryptoModule } from './common/crypto/crypto.module';
       ],
     }),
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
+    ScheduleModule.forRoot(),
     HealthModule,
     AuthModule,
     SearchModule,
     GrpcModule,
     AccountsModule,
+    PostsModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

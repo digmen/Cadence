@@ -25,6 +25,14 @@ enum Platform {
   bluesky
 }
 
+enum PostStatus {
+  draft
+  scheduled
+  publishing
+  published
+  failed
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -37,6 +45,7 @@ model User {
 
   oauthAccounts     OAuthAccount[]
   socialConnections SocialConnection[]
+  posts             Post[]
 
   @@map("users")
 }
@@ -73,4 +82,41 @@ model SocialConnection {
   @@unique([userId, platform, externalAccountId])
   @@index([userId])
   @@map("social_connections")
+
+  postTargets PostTarget[]
+}
+
+/// A piece of content the user publishes to one or more connected accounts.
+model Post {
+  id          String       @id @default(cuid())
+  text        String
+  status      PostStatus   @default(draft)
+  scheduledAt DateTime?
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targets     PostTarget[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([userId])
+  @@index([status, scheduledAt])
+  @@map("posts")
+}
+
+/// The per-account delivery of a Post to a specific connected platform.
+model PostTarget {
+  id           String           @id @default(cuid())
+  postId       String
+  post         Post             @relation(fields: [postId], references: [id], onDelete: Cascade)
+  connectionId String
+  connection   SocialConnection @relation(fields: [connectionId], references: [id], onDelete: Cascade)
+  platform     Platform
+  status       PostStatus       @default(scheduled)
+  externalId   String?
+  externalUrl  String?
+  error        String?
+  publishedAt  DateTime?
+
+  @@index([postId])
+  @@map("post_targets")
 }

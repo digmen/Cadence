@@ -1,6 +1,6 @@
 .footer {
   border-block-start: 1px solid var(--border);
-  margin-block-start: var(--space-2xl);
+  margin-block-start: var(--space-xl);
   background: var(--bg-subtle);
 }
 

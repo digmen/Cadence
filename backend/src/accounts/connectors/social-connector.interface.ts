@@ -14,9 +14,16 @@ export interface PublishPayload {
   mediaUrls?: string[];
 }
 
+export interface PublishResult {
+  externalId: string;
+  externalUrl?: string;
+  /** If the connector rotated/refreshed tokens while publishing, the caller should persist these. */
+  updatedTokens?: Partial<Pick<OAuthTokens, 'accessToken' | 'refreshToken'>>;
+}
+
 /**
  * Contract every platform integration implements. Real connectors wrap the platform's
- * OAuth + publishing APIs; see .claude/skills/add-social-connector for docs and steps.
+ * OAuth (or app-password) + publishing APIs; see .claude/skills/add-social-connector.
  */
 export interface SocialConnector {
   readonly platform: Platform;
@@ -24,12 +31,15 @@ export interface SocialConnector {
   /** Whether real credentials are configured for this platform. */
   isConfigured(): boolean;
 
-  /** Build the OAuth consent URL the user is redirected to. */
+  /** Build the OAuth consent URL the user is redirected to (OAuth connectors). */
   getAuthorizationUrl(state: string): string;
 
-  /** Exchange an OAuth code for tokens + account identity. */
+  /** Exchange an OAuth code for tokens + account identity (OAuth connectors). */
   exchangeCode(code: string): Promise<OAuthTokens>;
 
+  /** Connect using an identifier + app password (non-OAuth connectors, e.g. Bluesky). */
+  connectWithPassword?(identifier: string, password: string): Promise<OAuthTokens>;
+
   /** Publish content to the connected account. */
-  publish(tokens: OAuthTokens, payload: PublishPayload): Promise<{ externalId: string }>;
+  publish(tokens: OAuthTokens, payload: PublishPayload): Promise<PublishResult>;
 }

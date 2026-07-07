@@ -46,7 +46,7 @@ describe('Accounts (e2e)', () => {
       method: 'POST',
       url: '/accounts/connect',
       headers: { cookie: authCookies },
-      payload: { platform: 'bluesky' },
+      payload: { platform: 'instagram' },
     });
     expect(connect.statusCode).toBe(201);
     expect(connect.json().mode).toBe('demo');

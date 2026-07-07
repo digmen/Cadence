@@ -6,6 +6,6 @@ import { ConnectorRegistry } from './connectors/connector.registry';
 @Module({
   controllers: [AccountsController],
   providers: [AccountsService, ConnectorRegistry],
-  exports: [AccountsService],
+  exports: [AccountsService, ConnectorRegistry],
 })
 export class AccountsModule {}

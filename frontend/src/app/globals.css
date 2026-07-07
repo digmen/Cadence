@@ -33,6 +33,14 @@
   --ink: #101012;
   --ink-fg: #ffffff;
 
+  /* Accent (indigo) — used sparingly for CTAs, links, focus, highlights */
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-fg: #ffffff;
+  --accent-text: #4f46e5;
+  --accent-subtle: color-mix(in srgb, #4f46e5 9%, transparent);
+  --accent-border: color-mix(in srgb, #4f46e5 32%, transparent);
+
   /* Elevation — soft, layered, low-opacity (the premium feel) */
   --shadow-xs: 0 1px 2px rgba(9, 9, 11, 0.05);
   --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.06), 0 1px 3px rgba(9, 9, 11, 0.04);
@@ -73,7 +81,7 @@
   --dur-med: 220ms;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
 
-  --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg);
+  --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial,
     sans-serif;
@@ -94,6 +102,13 @@
     --fg-subtle: #71717c;
     --ink: #f5f5f7;
     --ink-fg: #101012;
+
+    --accent: #6366f1;
+    --accent-hover: #818cf8;
+    --accent-fg: #ffffff;
+    --accent-text: #a5b4fc;
+    --accent-subtle: color-mix(in srgb, #818cf8 16%, transparent);
+    --accent-border: color-mix(in srgb, #818cf8 34%, transparent);
 
     --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
@@ -117,6 +132,12 @@
   --fg-subtle: #8a8a93;
   --ink: #101012;
   --ink-fg: #ffffff;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-fg: #ffffff;
+  --accent-text: #4f46e5;
+  --accent-subtle: color-mix(in srgb, #4f46e5 9%, transparent);
+  --accent-border: color-mix(in srgb, #4f46e5 32%, transparent);
   --shadow-xs: 0 1px 2px rgba(9, 9, 11, 0.05);
   --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.06), 0 1px 3px rgba(9, 9, 11, 0.04);
   --shadow-md: 0 2px 4px rgba(9, 9, 11, 0.04), 0 6px 16px rgba(9, 9, 11, 0.08);
@@ -136,6 +157,12 @@
   --fg-subtle: #71717c;
   --ink: #f5f5f7;
   --ink-fg: #101012;
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --accent-fg: #ffffff;
+  --accent-text: #a5b4fc;
+  --accent-subtle: color-mix(in srgb, #818cf8 16%, transparent);
+  --accent-border: color-mix(in srgb, #818cf8 34%, transparent);
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.4), 0 6px 16px rgba(0, 0, 0, 0.5);
@@ -166,6 +193,14 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  /* Sticky footer: fill the viewport and let <main> grow so the footer sits at the bottom. */
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
 }
 
 h1,
@@ -266,14 +301,15 @@ svg {
 }
 
 .btn--primary {
-  --btn-bg: var(--ink);
-  --btn-fg: var(--ink-fg);
-  --btn-border: var(--ink);
+  --btn-bg: var(--accent);
+  --btn-fg: var(--accent-fg);
+  --btn-border: var(--accent);
   box-shadow: var(--shadow-sm);
 }
 .btn--primary:hover {
+  --btn-bg: var(--accent-hover);
+  --btn-border: var(--accent-hover);
   box-shadow: var(--shadow-md);
-  opacity: 0.92;
 }
 
 .btn--secondary {
@@ -344,8 +380,8 @@ svg {
 }
 .input:focus-visible {
   outline: none;
-  border-color: var(--fg);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg) 12%, transparent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-subtle);
 }
 
 /* ── Section rhythm ── */

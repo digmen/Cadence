@@ -8,8 +8,8 @@
   content: '';
   position: absolute;
   inset: -30% 0 auto 0;
-  height: 60%;
-  background: radial-gradient(60% 60% at 50% 0%, color-mix(in srgb, var(--fg) 6%, transparent), transparent 70%);
+  height: 70%;
+  background: radial-gradient(55% 60% at 50% 0%, var(--accent-subtle), transparent 70%);
   pointer-events: none;
 }
 
@@ -126,8 +126,9 @@
   inline-size: 2.5rem;
   block-size: 2.5rem;
   border-radius: var(--radius-md);
-  background: var(--ink);
-  color: var(--ink-fg);
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-border);
   margin-block-end: var(--space-s);
 }
 .cardTitle {
@@ -155,6 +156,9 @@
   padding-block-start: var(--space-s);
   border-block-start: 2px solid var(--border-strong);
 }
+.step {
+  border-block-start: 2px solid var(--accent);
+}
 .stepNum {
   display: inline-flex;
   align-items: center;
@@ -162,7 +166,8 @@
   inline-size: 1.9rem;
   block-size: 1.9rem;
   border-radius: var(--radius-full);
-  border: 1px solid var(--border-strong);
+  background: var(--accent);
+  color: var(--accent-fg);
   font-size: var(--step--1);
   font-weight: 640;
   margin-block-end: var(--space-xs);
@@ -220,7 +225,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   background:
-    radial-gradient(80% 120% at 50% 0%, color-mix(in srgb, var(--fg) 5%, transparent), transparent 60%),
+    radial-gradient(80% 120% at 50% 0%, var(--accent-subtle), transparent 60%),
     var(--surface);
   box-shadow: var(--shadow-md);
 }

@@ -83,6 +83,6 @@
   color: var(--fg-muted);
 }
 .switch a {
-  color: var(--fg);
+  color: var(--accent-text);
   font-weight: 560;
 }

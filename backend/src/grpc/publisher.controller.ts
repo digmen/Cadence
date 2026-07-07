@@ -1,6 +1,6 @@
 import { Controller, Logger } from '@nestjs/common';
 import { GrpcMethod } from '@nestjs/microservices';
-import { randomUUID } from 'node:crypto';
+import { PostsService } from '../posts/posts.service';
 
 interface SchedulePostRequest {
   userId: string;
@@ -23,25 +23,36 @@ interface GetStatusResponse {
 
 /**
  * gRPC entrypoint for programmatic / agent-driven publishing (HTTP/2 transport).
- * STUB: accepts requests and echoes a job id. Real implementation should enqueue the job
- * to a worker that calls the platform connectors — see .claude/skills/add-social-connector.
+ * Backed by the real PostsService: SchedulePost creates a post (now or scheduled),
+ * GetStatus returns its current status.
  */
 @Controller()
 export class PublisherController {
   private readonly logger = new Logger(PublisherController.name);
 
+  constructor(private readonly posts: PostsService) {}
+
   @GrpcMethod('Publisher', 'SchedulePost')
-  schedulePost(req: SchedulePostRequest): SchedulePostResponse {
-    const jobId = randomUUID();
-    this.logger.log(
-      `SchedulePost job=${jobId} user=${req.userId} platforms=[${(req.platforms ?? []).join(',')}]`,
-    );
-    return { jobId, status: 'scheduled' };
+  async schedulePost(req: SchedulePostRequest): Promise<SchedulePostResponse> {
+    const view = await this.posts.createForPlatforms(req.userId, {
+      text: req.content,
+      platforms: req.platforms ?? [],
+      scheduledAt: req.scheduledAt || undefined,
+    });
+    this.logger.log(`SchedulePost post=${view.id} user=${req.userId} status=${view.status}`);
+    return { jobId: view.id, status: view.status };
   }
 
   @GrpcMethod('Publisher', 'GetStatus')
-  getStatus(req: GetStatusRequest): GetStatusResponse {
-    // STUB: no persistence yet — report a deterministic placeholder.
-    return { jobId: req.jobId, status: 'scheduled', detail: 'Stub publisher — no worker attached yet.' };
+  async getStatus(req: GetStatusRequest): Promise<GetStatusResponse> {
+    try {
+      const view = await this.posts.getStatus(req.jobId);
+      const detail = view.targets
+        .map((t) => `${t.platform}:${t.status}${t.externalUrl ? ` ${t.externalUrl}` : ''}`)
+        .join('; ');
+      return { jobId: view.id, status: view.status, detail };
+    } catch {
+      return { jobId: req.jobId, status: 'unknown', detail: 'Post not found' };
+    }
   }
 }

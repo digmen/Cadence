@@ -5,13 +5,19 @@
   overflow: hidden;
 }
 
+.group[data-pending='true'] {
+  opacity: 0.6;
+}
+
 .item {
   font: inherit;
   font-size: var(--step--1);
   font-weight: 600;
-  padding: 0.3rem 0.55rem;
+  min-inline-size: 2.1rem;
+  text-align: center;
+  padding: 0.3rem 0.5rem;
   background: transparent;
-  color: var(--muted);
+  color: var(--fg-muted);
   border: 0;
   cursor: pointer;
 }

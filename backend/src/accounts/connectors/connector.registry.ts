@@ -3,6 +3,7 @@ import type { Platform } from '@prisma/client';
 import { PLATFORM_IDS } from '../../common/platforms';
 import type { SocialConnector } from './social-connector.interface';
 import { StubConnector } from './stub.connector';
+import { BlueskyConnector } from './bluesky.connector';
 
 /** Official documentation entry points for each platform's publishing API. */
 const DOCS: Record<Platform, string> = {
@@ -26,6 +27,8 @@ export class ConnectorRegistry {
     for (const id of PLATFORM_IDS) {
       this.connectors.set(id, new StubConnector(id, DOCS[id]));
     }
+    // Real implementations override the stubs:
+    this.register(new BlueskyConnector());
   }
 
   get(platform: Platform): SocialConnector {

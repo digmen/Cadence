@@ -1,6 +1,7 @@
 import { Body, Controller, Delete, Get, Param, Post, UseGuards } from '@nestjs/common';
 import { AccountsService } from './accounts.service';
 import { ConnectDto } from './dto/connect.dto';
+import { ConnectBlueskyDto } from './dto/connect-bluesky.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import type { AuthUser } from '../auth/strategies/jwt.strategy';
@@ -26,6 +27,12 @@ export class AccountsController {
   @Post('connect')
   connect(@CurrentUser() user: AuthUser, @Body() dto: ConnectDto) {
     return this.accounts.connect(user.userId, dto.platform, dto.displayName);
+  }
+
+  /** Connect a real Bluesky account with a handle + app password. */
+  @Post('bluesky/connect')
+  connectBluesky(@CurrentUser() user: AuthUser, @Body() dto: ConnectBlueskyDto) {
+    return this.accounts.connectBluesky(user.userId, dto.identifier, dto.appPassword);
   }
 
   @Delete(':id')
