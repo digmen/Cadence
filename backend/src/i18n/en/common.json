@@ -1,0 +1,15 @@
+{
+  "auth": {
+    "invalid_credentials": "Invalid email or password.",
+    "email_taken": "An account with this email already exists.",
+    "unauthorized": "You are not authorized.",
+    "invalid_token": "Invalid or expired token.",
+    "oauth_disabled": "This sign-in provider is not configured."
+  },
+  "validation": {
+    "failed": "Validation failed."
+  },
+  "health": {
+    "ok": "Service is healthy."
+  }
+}

@@ -1,0 +1,76 @@
+// PostPost database schema
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OAuthProvider {
+  google
+  github
+  facebook
+}
+
+enum Platform {
+  instagram
+  x
+  linkedin
+  tiktok
+  youtube
+  facebook
+  threads
+  bluesky
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String? // null for OAuth-only accounts
+  name         String?
+  avatarUrl    String?
+  locale       String   @default("en")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  oauthAccounts     OAuthAccount[]
+  socialConnections SocialConnection[]
+
+  @@map("users")
+}
+
+/// Federated sign-in identities (Google/GitHub/Facebook) linked to a User.
+model OAuthAccount {
+  id             String        @id @default(cuid())
+  provider       OAuthProvider
+  providerUserId String
+  userId         String
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt      DateTime      @default(now())
+
+  @@unique([provider, providerUserId])
+  @@index([userId])
+  @@map("oauth_accounts")
+}
+
+/// A connected social-media account the user publishes to. Tokens are AES-256-GCM encrypted.
+model SocialConnection {
+  id                    String    @id @default(cuid())
+  platform              Platform
+  externalAccountId     String
+  displayName           String?
+  accessTokenEncrypted  String
+  refreshTokenEncrypted String?
+  expiresAt             DateTime?
+  scopes                String[]  @default([])
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@unique([userId, platform, externalAccountId])
+  @@index([userId])
+  @@map("social_connections")
+}
