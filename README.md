@@ -10,6 +10,16 @@ every platform from one dashboard, or publish via API / AI agents (MCP).
   OAuth (Google/Facebook/GitHub), gRPC, HTTP `QUERY` search.
 - **Infra:** Docker Compose (Postgres 16 + Redis 7), PM2.
 
+## Features
+
+- **Auth** — email/password (argon2id) + Google/GitHub/Facebook OAuth. Short-lived JWT access
+  token + rotating refresh token (stored in Redis), delivered as httpOnly cookies.
+- **Accounts CRM** — connect/list/disconnect social accounts; tokens AES-256-GCM encrypted at rest.
+- **Search** — `/search` over the **HTTP QUERY method** (body-carrying), cached in Redis.
+- **gRPC** — `Publisher` service over HTTP/2 for programmatic / AI-agent publishing.
+- **Frontend** — black & white, Inter, fluid responsive (clamp + container queries), ru/en,
+  TanStack Query, SEO/GEO/AIEO landing (metadata, JSON-LD, sitemap, robots, `llms.txt`, hreflang).
+
 ## Quick start
 
 ```bash
@@ -20,7 +30,7 @@ docker compose up -d
 cd backend
 cp .env.example .env
 npm install
-npm run cert            # self-signed TLS certs
+npm run cert            # self-signed TLS certs (for HTTP/2)
 npx prisma migrate dev
 npm run start:dev       # https://localhost:4000  (gRPC :50051)
 
@@ -30,6 +40,11 @@ cp .env.example .env.local
 npm install
 npm run dev             # http://localhost:3000  -> /ru or /en
 ```
+
+> **Browser dev tip:** the backend defaults to HTTP/2 over a self-signed cert, which the browser
+> will warn about. For a frictionless local demo, start the backend with `TLS_ENABLED=false`
+> (plain HTTP/1) so the frontend can call it without cert prompts. HTTP/2 + TLS stays available and
+> is exercised by the tests.
 
 See [`.claude/skills/run-local`](.claude/skills/run-local/SKILL.md) for details and troubleshooting.
 
