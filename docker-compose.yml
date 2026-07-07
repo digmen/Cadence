@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: postpost-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postpost
+      POSTGRES_PASSWORD: postpost
+      POSTGRES_DB: postpost
+    ports:
+      - "5432:5432"
+    volumes:
+      - postpost_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postpost -d postpost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: postpost-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - postpost_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postpost_pg:
+  postpost_redis:
