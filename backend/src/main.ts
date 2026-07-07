@@ -10,6 +10,7 @@ import helmet from '@fastify/helmet';
 import cors from '@fastify/cors';
 import cookie from '@fastify/cookie';
 import { AppModule } from './app.module';
+import { registerSearchQueryRoute } from './search/search.module';
 
 function truthy(v: string | undefined, dflt = false): boolean {
   if (v === undefined) return dflt;
@@ -48,6 +49,10 @@ async function bootstrap(): Promise<void> {
   app.useGlobalPipes(
     new ValidationPipe({ whitelist: true, transform: true, forbidNonWhitelisted: true }),
   );
+
+  // Register the HTTP QUERY search route on the raw Fastify instance (before listen).
+  registerSearchQueryRoute(app);
+
   app.enableShutdownHooks();
 
   const port = Number(process.env.PORT ?? 4000);
