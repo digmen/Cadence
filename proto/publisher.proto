@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package publisher;
+
+// Publisher service — schedules posts across connected social platforms.
+// NOTE: current handlers are stubs. Real scheduling should enqueue to a worker.
+service Publisher {
+  rpc SchedulePost (SchedulePostRequest) returns (SchedulePostResponse);
+  rpc GetStatus (GetStatusRequest) returns (GetStatusResponse);
+}
+
+message SchedulePostRequest {
+  string user_id = 1;
+  repeated string platforms = 2;
+  string content = 3;
+  string scheduled_at = 4; // ISO-8601 timestamp
+}
+
+message SchedulePostResponse {
+  string job_id = 1;
+  string status = 2; // e.g. "scheduled"
+}
+
+message GetStatusRequest {
+  string job_id = 1;
+}
+
+message GetStatusResponse {
+  string job_id = 1;
+  string status = 2;  // scheduled | publishing | published | failed | unknown
+  string detail = 3;
+}

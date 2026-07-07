@@ -9,8 +9,10 @@ import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify
 import helmet from '@fastify/helmet';
 import cors from '@fastify/cors';
 import cookie from '@fastify/cookie';
+import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 import { AppModule } from './app.module';
 import { registerSearchQueryRoute } from './search/search.module';
+import { getProtoPath, GRPC_PACKAGE } from './grpc/proto-path';
 
 function truthy(v: string | undefined, dflt = false): boolean {
   if (v === undefined) return dflt;
@@ -52,6 +54,17 @@ async function bootstrap(): Promise<void> {
 
   // Register the HTTP QUERY search route on the raw Fastify instance (before listen).
   registerSearchQueryRoute(app);
+
+  // Attach the gRPC microservice (HTTP/2 transport) as a hybrid app.
+  app.connectMicroservice<MicroserviceOptions>({
+    transport: Transport.GRPC,
+    options: {
+      package: GRPC_PACKAGE,
+      protoPath: getProtoPath(),
+      url: process.env.GRPC_URL ?? '0.0.0.0:50051',
+    },
+  });
+  await app.startAllMicroservices();
 
   app.enableShutdownHooks();
 
