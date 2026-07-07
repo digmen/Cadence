@@ -60,6 +60,20 @@ Create apps in each provider console and fill `backend/.env`:
 
 OAuth keys are optional for local email/password auth; the buttons only work once keys are set.
 
+## Publishing to Bluesky (real, works today)
+
+Bluesky is wired end-to-end (AT Protocol — no OAuth app needed):
+
+1. On [bsky.app](https://bsky.app), go to **Settings → App Passwords** and create one.
+2. In the Cadence dashboard, open the **Bluesky** card → **Connect**, enter your handle
+   (e.g. `name.bsky.social`) and the app password.
+3. Write a post in the composer, pick your Bluesky account, and **Publish now** — the post
+   appears on your Bluesky profile, with a link shown in the posts list.
+4. Or **Schedule** it: the cron worker (`PostsScheduler`, runs every minute) publishes it when due.
+
+Other platforms are demo connections until real connectors are added
+(see [`.claude/skills/add-social-connector`](.claude/skills/add-social-connector/SKILL.md)).
+
 ## Tests
 
 ```bash
