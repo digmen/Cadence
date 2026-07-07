@@ -1,5 +1,5 @@
 /**
- * Typed client for the PostPost API. Search uses the HTTP QUERY method (body-carrying,
+ * Typed client for the Cadence API. Search uses the HTTP QUERY method (body-carrying,
  * replaces GET-with-body). Auth relies on httpOnly cookies, so every call sends credentials.
  */
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';

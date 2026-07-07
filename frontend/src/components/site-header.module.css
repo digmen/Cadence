@@ -1,10 +1,10 @@
 .header {
-  border-block-end: 1px solid var(--border);
   position: sticky;
   top: 0;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(8px);
-  z-index: 10;
+  z-index: 20;
+  border-block-end: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(180%) blur(12px);
 }
 
 .inner {
@@ -12,34 +12,44 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-s);
-  min-height: 3.75rem;
+  min-height: 4rem;
 }
 
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  font-size: var(--step-1);
+  color: var(--fg);
 }
 .brand:hover {
   text-decoration: none;
-}
-
-.mark {
-  inline-size: 1rem;
-  block-size: 1rem;
-  border-radius: 4px;
-  background: var(--fg);
+  opacity: 0.85;
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: var(--space-s);
+  gap: var(--space-xs);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-inline-end: var(--space-2xs);
 }
 
 .link {
-  font-weight: 500;
+  font-size: var(--step--1);
+  font-weight: 540;
+  color: var(--fg-muted);
+  padding-inline: var(--space-2xs);
+}
+.link:hover {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+/* Collapse the auxiliary login link on very small screens; primary CTA stays. */
+@media (max-width: 30rem) {
+  .link {
+    display: none;
+  }
 }

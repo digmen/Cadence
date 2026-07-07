@@ -1,6 +1,8 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { LocaleSwitcher } from './locale-switcher';
+import { ThemeToggle } from './theme-toggle';
+import { BrandLockup } from './brand-mark';
 import styles from './site-header.module.css';
 
 export function SiteHeader() {
@@ -8,12 +10,14 @@ export function SiteHeader() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
-        <Link href="/" className={styles.brand} aria-label="PostPost">
-          <span className={styles.mark} aria-hidden="true" />
-          PostPost
+        <Link href="/" className={styles.brand} aria-label="Cadence">
+          <BrandLockup />
         </Link>
         <nav className={styles.nav} aria-label="Primary">
-          <LocaleSwitcher />
+          <div className={styles.controls}>
+            <LocaleSwitcher />
+            <ThemeToggle />
+          </div>
           <Link href="/login" className={styles.link}>
             {t('login')}
           </Link>

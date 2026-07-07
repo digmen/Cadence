@@ -1,4 +1,4 @@
-# PostPost
+# Cadence
 
 Minimalist, black-and-white **social-media publishing CRM**. Connect your accounts
 (Instagram, X, LinkedIn, TikTok, YouTube, Facebook, Threads, Bluesky), schedule posts across

@@ -1,37 +1,63 @@
 {
   "meta": {
-    "title": "PostPost — Publish to every social network from one place",
+    "title": "Cadence — Publish to every social network from one place",
     "description": "Connect your social accounts, schedule posts across every platform, and grow your audience in minutes. Instagram, X, LinkedIn, TikTok, YouTube, Facebook, Threads and Bluesky in one platform.",
-    "ogAlt": "PostPost — one dashboard for every social channel"
+    "ogAlt": "Cadence — one dashboard for every social channel"
   },
   "nav": {
     "publish": "Publish",
     "login": "Log in",
     "register": "Sign up",
     "dashboard": "Dashboard",
-    "language": "Language"
+    "language": "Language",
+    "theme": "Toggle theme"
   },
   "landing": {
     "hero": {
-      "kicker": "Start fast",
-      "title": "Publish everywhere from one dashboard",
-      "subtitle": "Connect your social accounts, schedule posts across all platforms, and start growing your audience in minutes.",
-      "ctaPrimary": "Get started",
-      "ctaSecondary": "Log in"
+      "kicker": "Publishing, on schedule",
+      "title": "Every channel. One calm dashboard.",
+      "subtitle": "Connect your social accounts, schedule posts across all platforms, and grow your audience in minutes — from one clean workspace.",
+      "ctaPrimary": "Start for free",
+      "ctaSecondary": "Log in",
+      "note": "No credit card required"
+    },
+    "mock": {
+      "queue": "Publishing queue",
+      "scheduled": "Scheduled",
+      "draft": "Draft",
+      "today": "Today, 9:00",
+      "tomorrow": "Tomorrow, 12:30",
+      "caption": "Product launch teaser ✨"
     },
     "channels": {
       "title": "Manage all your channels",
       "body": "Instagram, X, LinkedIn, TikTok, YouTube, Facebook, Threads, Bluesky and more — all within a single platform."
     },
-    "workflows": {
+    "features": {
       "title": "One platform, every workflow",
-      "body": "Create and schedule posts right from the dashboard, push content through the API, or let AI agents handle publishing over MCP.",
-      "item1Title": "Dashboard",
-      "item1Body": "Compose and schedule visually.",
-      "item2Title": "API",
-      "item2Body": "Automate publishing from your own tools.",
-      "item3Title": "AI agents (MCP)",
-      "item3Body": "Delegate posting to AI agents."
+      "subtitle": "Create and schedule from the dashboard, push content through the API, or let AI agents publish over MCP.",
+      "schedule": {
+        "title": "Schedule visually",
+        "body": "Compose once and queue posts across every connected platform with a clear calendar."
+      },
+      "channels": {
+        "title": "All channels, unified",
+        "body": "Keep every account in one place and switch context without switching tabs."
+      },
+      "api": {
+        "title": "Publish via API",
+        "body": "Automate publishing straight from your own tools with a simple, typed API."
+      },
+      "agents": {
+        "title": "AI agents (MCP)",
+        "body": "Delegate posting to AI agents that manage your queue over MCP."
+      }
+    },
+    "steps": {
+      "title": "Live in three steps",
+      "s1": { "title": "Connect accounts", "body": "Link the networks you publish to in a couple of clicks." },
+      "s2": { "title": "Compose & schedule", "body": "Write once, pick your platforms, choose a time." },
+      "s3": { "title": "Grow on autopilot", "body": "Cadence publishes on schedule while you focus on content." }
     },
     "faq": {
       "title": "Frequently asked questions",
@@ -41,13 +67,20 @@
       "a2": "Yes — agents can manage publishing through MCP, and you can also push content via the API.",
       "q3": "Is scheduling included?",
       "a3": "Yes. Create and schedule posts across every connected platform from one dashboard."
+    },
+    "cta": {
+      "title": "Find your publishing cadence",
+      "body": "Connect your accounts and schedule your first posts in minutes.",
+      "button": "Get started"
     }
   },
   "auth": {
-    "loginTitle": "Log in",
+    "loginTitle": "Welcome back",
     "registerTitle": "Create your account",
+    "loginLead": "Log in to your Cadence workspace.",
+    "registerLead": "Start scheduling across every channel.",
     "email": "Email",
-    "emailPlaceholder": "Enter your email address",
+    "emailPlaceholder": "you@example.com",
     "password": "Password",
     "passwordPlaceholder": "Enter your password",
     "name": "Name",
@@ -56,13 +89,15 @@
     "registerButton": "Sign up",
     "or": "or",
     "continueWith": "Continue with {provider}",
-    "noAccount": "Don't have an account? Sign up!",
-    "haveAccount": "Already have an account? Log in.",
+    "noAccount": "Don't have an account? Sign up",
+    "haveAccount": "Already have an account? Log in",
     "loading": "Please wait…",
     "errorInvalid": "Invalid email or password.",
     "errorTaken": "An account with this email already exists.",
     "errorGeneric": "Something went wrong. Please try again.",
-    "providerDisabled": "This provider isn't configured yet."
+    "providerDisabled": "This provider isn't configured yet.",
+    "panelTitle": "Publish everywhere, on schedule.",
+    "panelBody": "One calm workspace for every social channel — schedule, automate, and grow."
   },
   "dashboard": {
     "title": "Connected accounts",
@@ -71,11 +106,12 @@
     "connected": "Connected",
     "disconnect": "Disconnect",
     "demoBadge": "Demo",
-    "empty": "No accounts connected yet.",
+    "empty": "No platforms match your search.",
     "searchTitle": "Find a platform",
     "searchPlaceholder": "Search platforms…",
     "logout": "Log out",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "connectedCount": "{count} connected"
   },
   "footer": {
     "privacy": "Privacy Policy & Terms of Service",

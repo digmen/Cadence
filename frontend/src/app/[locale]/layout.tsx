@@ -13,6 +13,9 @@ const inter = Inter({ subsets: ['latin', 'cyrillic'], variable: '--font-inter', 
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
+// Applies the stored theme before paint to avoid a flash of the wrong theme.
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('cadence-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}}catch(e){}})();`;
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -28,7 +31,7 @@ export async function generateMetadata({
     metadataBase: new URL(SITE_URL),
     title: t('title'),
     description: t('description'),
-    applicationName: 'PostPost',
+    applicationName: 'Cadence',
     alternates: {
       canonical: `/${locale}`,
       languages: { en: '/en', ru: '/ru', 'x-default': '/en' },
@@ -38,7 +41,7 @@ export async function generateMetadata({
       title: t('title'),
       description: t('description'),
       url: `${SITE_URL}/${locale}`,
-      siteName: 'PostPost',
+      siteName: 'Cadence',
       locale,
     },
     twitter: { card: 'summary_large_image', title: t('title'), description: t('description') },
@@ -59,7 +62,10 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={inter.variable}>
+    <html lang={locale} className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <NextIntlClientProvider messages={messages}>
           <QueryProvider>

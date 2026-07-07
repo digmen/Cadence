@@ -1,7 +1,7 @@
 {
-  "name": "postpost-backend",
+  "name": "cadence-backend",
   "version": "0.1.0",
-  "description": "PostPost API — NestJS on Fastify (HTTP/2, gRPC, OAuth, Postgres, Redis)",
+  "description": "Cadence API — NestJS on Fastify (HTTP/2, gRPC, OAuth, Postgres, Redis)",
   "license": "MIT",
   "scripts": {
     "build": "nest build",

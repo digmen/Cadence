@@ -1,12 +1,12 @@
-# PostPost
+# Cadence
 
-> PostPost is a social-media publishing CRM. Connect your accounts, schedule posts across every
+> Cadence is a social-media publishing CRM. Connect your accounts, schedule posts across every
 > platform from one dashboard, or publish programmatically via API or AI agents over MCP.
 
 ## What it does
 - Connect social accounts: Instagram, X, LinkedIn, TikTok, YouTube, Facebook, Threads, Bluesky.
 - Schedule and publish posts across all connected platforms from a single dashboard.
-- Automate publishing through a REST API or let AI agents publish via MCP.
+- Automate publishing through a REST API or let AI agents publish over MCP.
 
 ## Key facts
 - One platform for all channels and workflows.
@@ -19,5 +19,5 @@
 - Sign up: /en/register , /ru/register
 
 ## Contact / brand
-- Product: PostPost
+- Product: Cadence
 - By: Tactical Launch

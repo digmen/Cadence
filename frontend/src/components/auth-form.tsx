@@ -43,14 +43,23 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
 
   return (
     <div className={styles.card}>
-      <h1 className={styles.title}>{mode === 'login' ? t('loginTitle') : t('registerTitle')}</h1>
+      <div className={styles.heading}>
+        <h1 className={styles.title}>{mode === 'login' ? t('loginTitle') : t('registerTitle')}</h1>
+        <p className={styles.lead}>{mode === 'login' ? t('loginLead') : t('registerLead')}</p>
+      </div>
+
+      <OAuthButtons />
+
+      <div className={styles.divider}>
+        <span>{t('or')}</span>
+      </div>
 
       <form onSubmit={onSubmit} className={styles.form} noValidate>
         {mode === 'register' && (
           <label className={styles.field}>
             <span className={styles.label}>{t('name')}</span>
             <input
-              className={styles.input}
+              className="input"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -63,7 +72,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
         <label className={styles.field}>
           <span className={styles.label}>{t('email')}</span>
           <input
-            className={styles.input}
+            className="input"
             type="email"
             required
             value={email}
@@ -76,7 +85,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
         <label className={styles.field}>
           <span className={styles.label}>{t('password')}</span>
           <input
-            className={styles.input}
+            className="input"
             type="password"
             required
             minLength={8}
@@ -93,16 +102,10 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
           </p>
         )}
 
-        <button type="submit" className="btn btn--primary btn--block" disabled={pending}>
+        <button type="submit" className="btn btn--primary btn--block btn--lg" disabled={pending}>
           {pending ? t('loading') : mode === 'login' ? t('loginButton') : t('registerButton')}
         </button>
       </form>
-
-      <div className={styles.divider}>
-        <span>{t('or')}</span>
-      </div>
-
-      <OAuthButtons />
 
       <p className={styles.switch}>
         {mode === 'login' ? (

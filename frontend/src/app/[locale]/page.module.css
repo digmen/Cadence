@@ -1,114 +1,236 @@
+/* ── Hero ── */
 .hero {
+  position: relative;
   padding-block: var(--space-xl) var(--space-l);
-  max-width: 46rem;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -30% 0 auto 0;
+  height: 60%;
+  background: radial-gradient(60% 60% at 50% 0%, color-mix(in srgb, var(--fg) 6%, transparent), transparent 70%);
+  pointer-events: none;
 }
 
-.kicker {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: var(--step--1);
-  font-weight: 600;
-  color: var(--muted);
-  margin: 0 0 var(--space-xs);
+.heroGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-l);
+  align-items: center;
+}
+@media (min-width: 60rem) {
+  .heroGrid {
+    grid-template-columns: 1.05fr 1fr;
+    gap: var(--space-xl);
+  }
 }
 
+.heroCopy {
+  max-width: 40rem;
+}
 .title {
-  font-size: var(--step-3);
-  font-weight: 800;
-}
-
-.subtitle {
-  font-size: var(--step-1);
-  color: var(--muted);
   margin-block: var(--space-s) 0;
+  font-size: var(--step-4);
+  font-weight: 680;
+  letter-spacing: -0.035em;
 }
-
+.subtitle {
+  margin-block-start: var(--space-s);
+  font-size: var(--step-1);
+  color: var(--fg-muted);
+  max-width: 34rem;
+}
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-s);
+  gap: var(--space-xs);
   margin-block-start: var(--space-m);
 }
+.note {
+  margin-block-start: var(--space-xs);
+  font-size: var(--step--1);
+  color: var(--fg-subtle);
+}
+.heroVisual {
+  perspective: 1600px;
+}
 
+/* ── Section scaffolding ── */
 .section {
   padding-block: var(--space-l);
-  border-block-start: 1px solid var(--border);
 }
-
+.sectionHead {
+  max-width: var(--maxw-prose);
+  margin-block-end: var(--space-m);
+}
 .h2 {
   font-size: var(--step-2);
-  font-weight: 700;
+  font-weight: 660;
 }
-
 .lead {
-  color: var(--muted);
+  margin-block-start: var(--space-xs);
+  color: var(--fg-muted);
   font-size: var(--step-1);
-  max-width: 44rem;
-  margin-block: var(--space-s) var(--space-m);
 }
 
-/* Channels — fluid grid, no fixed breakpoints */
+/* ── Channels ── */
 .channels {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
   gap: var(--space-xs);
 }
-
 .channel {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
   padding: var(--space-s) var(--space-m);
-  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
   background: var(--surface);
-  text-align: center;
+  box-shadow: var(--shadow-xs);
+  font-weight: 560;
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.channel:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
 }
 
-/* Workflow cards — container-query responsive */
+/* ── Feature cards ── */
 .cards {
-  container-type: inline-size;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: var(--space-s);
 }
-
 .card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
   padding: var(--space-m);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-med) var(--ease), box-shadow var(--dur-med) var(--ease);
 }
-
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.cardIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--radius-md);
+  background: var(--ink);
+  color: var(--ink-fg);
+  margin-block-end: var(--space-s);
+}
 .cardTitle {
   font-size: var(--step-1);
-  font-weight: 700;
+  font-weight: 620;
 }
-
 .cardBody {
-  color: var(--muted);
-  margin-block-start: var(--space-2xs);
+  margin-block-start: var(--space-3xs);
+  color: var(--fg-muted);
+  font-size: var(--step-0);
 }
 
-.faq {
-  display: grid;
-  gap: var(--space-m);
-  max-width: 48rem;
+/* ── Steps ── */
+.steps {
+  list-style: none;
+  counter-reset: step;
   margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-m);
+}
+.step {
+  position: relative;
+  padding-block-start: var(--space-s);
+  border-block-start: 2px solid var(--border-strong);
+}
+.stepNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.9rem;
+  block-size: 1.9rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  font-size: var(--step--1);
+  font-weight: 640;
+  margin-block-end: var(--space-xs);
+}
+.stepTitle {
+  font-size: var(--step-1);
+  font-weight: 620;
 }
 
+/* ── FAQ ── */
+.faq {
+  max-width: 48rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+}
 .faqItem {
   border-block-end: 1px solid var(--border);
-  padding-block-end: var(--space-s);
 }
-
+.faqItem:last-child {
+  border-block-end: 0;
+}
 .faqQ {
-  font-weight: 700;
-  font-size: var(--step-1);
+  cursor: pointer;
+  list-style: none;
+  padding: var(--space-s) var(--space-m);
+  font-weight: 580;
+  font-size: var(--step-0);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.faqQ::-webkit-details-marker {
+  display: none;
+}
+.faqQ::after {
+  content: '+';
+  color: var(--fg-subtle);
+  font-size: 1.2em;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.faqItem[open] .faqQ::after {
+  transform: rotate(45deg);
+}
+.faqA {
+  padding: 0 var(--space-m) var(--space-s);
+  color: var(--fg-muted);
 }
 
-.faqA {
-  color: var(--muted);
-  margin: var(--space-2xs) 0 0;
+/* ── Final CTA band ── */
+.ctaBand {
+  text-align: center;
+  padding: var(--space-xl) var(--space-m);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(80% 120% at 50% 0%, color-mix(in srgb, var(--fg) 5%, transparent), transparent 60%),
+    var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.ctaTitle {
+  font-size: var(--step-3);
+  font-weight: 680;
+  letter-spacing: -0.03em;
+}
+.ctaBody {
+  margin-block: var(--space-xs) var(--space-m);
+  color: var(--fg-muted);
+  font-size: var(--step-1);
 }

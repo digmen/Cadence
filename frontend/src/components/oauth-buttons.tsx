@@ -3,12 +3,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { api } from '@/lib/api';
+import { GoogleGlyph, GithubGlyph, FacebookGlyph } from './icons';
 import styles from './auth-form.module.css';
 
 const PROVIDERS = [
-  { id: 'google', label: 'Google' },
-  { id: 'github', label: 'GitHub' },
-  { id: 'facebook', label: 'Facebook' },
+  { id: 'google', label: 'Google', Glyph: GoogleGlyph },
+  { id: 'github', label: 'GitHub', Glyph: GithubGlyph },
+  { id: 'facebook', label: 'Facebook', Glyph: FacebookGlyph },
 ] as const;
 
 export function OAuthButtons() {
@@ -17,20 +18,21 @@ export function OAuthButtons() {
 
   return (
     <div className={styles.oauth}>
-      {PROVIDERS.map((p) => {
-        const enabled = data?.[p.id] ?? false;
+      {PROVIDERS.map(({ id, label, Glyph }) => {
+        const enabled = data?.[id] ?? false;
         return (
           <a
-            key={p.id}
-            href={enabled ? api.oauthUrl(p.id) : undefined}
+            key={id}
+            href={enabled ? api.oauthUrl(id) : undefined}
             aria-disabled={!enabled}
             title={enabled ? undefined : t('providerDisabled')}
-            className={enabled ? 'btn btn--block' : `btn btn--block ${styles.disabled}`}
+            className={enabled ? 'btn btn--secondary btn--block' : `btn btn--secondary btn--block ${styles.disabled}`}
             onClick={(e) => {
               if (!enabled) e.preventDefault();
             }}
           >
-            {t('continueWith', { provider: p.label })}
+            <Glyph width={18} height={18} />
+            {t('continueWith', { provider: label })}
           </a>
         );
       })}

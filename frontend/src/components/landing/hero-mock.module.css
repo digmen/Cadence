@@ -1,0 +1,161 @@
+.window {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 0.9rem;
+  border-block-end: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+.dot {
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--border-strong);
+}
+.barTitle {
+  margin-inline-start: auto;
+  font-size: var(--step--2);
+  font-weight: 620;
+  color: var(--fg-subtle);
+  letter-spacing: -0.01em;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  min-height: 15rem;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.7rem 0;
+  border-inline-end: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+.sideItem,
+.sideGlyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.9rem;
+  block-size: 1.9rem;
+  border-radius: var(--radius-sm);
+  color: var(--fg-subtle);
+}
+.sideActive {
+  background: var(--ink);
+  color: var(--ink-fg);
+}
+
+.main {
+  padding: var(--space-s);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.mainHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mainTitle {
+  font-size: var(--step--1);
+  font-weight: 640;
+  letter-spacing: -0.01em;
+}
+
+.post {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  box-shadow: var(--shadow-xs);
+}
+.ghost {
+  opacity: 0.6;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  flex: none;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--fg);
+}
+
+.postBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  flex: 1;
+}
+.caption {
+  font-size: var(--step--1);
+  font-weight: 520;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.time {
+  font-size: var(--step--2);
+  color: var(--fg-subtle);
+}
+.line {
+  height: 0.55rem;
+  width: 70%;
+  border-radius: var(--radius-full);
+  background: var(--surface-hover);
+}
+.lineSm {
+  height: 0.45rem;
+  width: 35%;
+  border-radius: var(--radius-full);
+  background: var(--surface-hover);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex: none;
+  font-size: var(--step--2);
+  font-weight: 560;
+  padding: 0.22rem 0.5rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--fg-muted);
+}
+.ok {
+  color: var(--fg);
+  border-color: var(--border-strong);
+}
+
+/* Hide the status pill text when the mock gets narrow, keep it tidy. */
+@container (max-width: 22rem) {
+  .status {
+    display: none;
+  }
+}

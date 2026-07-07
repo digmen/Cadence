@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'PostPost',
-    short_name: 'PostPost',
+    name: 'Cadence',
+    short_name: 'Cadence',
     description: 'Publish to every social network from one dashboard.',
     start_url: '/',
     display: 'standalone',

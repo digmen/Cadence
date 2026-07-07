@@ -1,37 +1,40 @@
 import { useTranslations } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { HeroMock } from '@/components/landing/hero-mock';
+import { PLATFORM_GLYPHS, CalendarIcon, LayersIcon, CodeIcon, SparkIcon, ArrowRightIcon } from '@/components/icons';
 import styles from './page.module.css';
 
 const PLATFORMS = [
-  'Instagram',
-  'X',
-  'LinkedIn',
-  'TikTok',
-  'YouTube',
-  'Facebook',
-  'Threads',
-  'Bluesky',
-];
+  ['instagram', 'Instagram'],
+  ['x', 'X'],
+  ['linkedin', 'LinkedIn'],
+  ['tiktok', 'TikTok'],
+  ['youtube', 'YouTube'],
+  ['facebook', 'Facebook'],
+  ['threads', 'Threads'],
+  ['bluesky', 'Bluesky'],
+] as const;
+
+const FEATURES = [
+  ['schedule', CalendarIcon],
+  ['channels', LayersIcon],
+  ['api', CodeIcon],
+  ['agents', SparkIcon],
+] as const;
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
-/** Machine-readable structured data for SEO / AI answer engines. */
 async function JsonLd({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: 'landing' });
   const meta = await getTranslations({ locale, namespace: 'meta' });
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Organization',
-        name: 'PostPost',
-        url: SITE_URL,
-        description: meta('description'),
-      },
+      { '@type': 'Organization', name: 'Cadence', url: SITE_URL, description: meta('description') },
       {
         '@type': 'SoftwareApplication',
-        name: 'PostPost',
+        name: 'Cadence',
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -51,12 +54,7 @@ async function JsonLd({ locale }: { locale: string }) {
       },
     ],
   };
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
-    />
-  );
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />;
 }
 
 export default async function LandingPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -79,69 +77,119 @@ function Sections() {
   ] as const;
 
   return (
-    <div className="container">
+    <>
       {/* Hero */}
-      <section className={styles.hero} aria-labelledby="hero-title">
-        <p className={styles.kicker}>{t('hero.kicker')}</p>
-        <h1 id="hero-title" className={styles.title}>
-          {t('hero.title')}
-        </h1>
-        <p className={styles.subtitle}>{t('hero.subtitle')}</p>
-        <div className={styles.actions}>
-          <Link href="/register" className="btn btn--primary">
-            {t('hero.ctaPrimary')}
-          </Link>
-          <Link href="/login" className="btn btn--ghost">
-            {t('hero.ctaSecondary')}
-          </Link>
+      <section className={styles.hero}>
+        <div className={`container ${styles.heroGrid}`}>
+          <div className={styles.heroCopy}>
+            <span className="eyebrow">{t('hero.kicker')}</span>
+            <h1 className={styles.title}>{t('hero.title')}</h1>
+            <p className={styles.subtitle}>{t('hero.subtitle')}</p>
+            <div className={styles.actions}>
+              <Link href="/register" className="btn btn--primary btn--lg">
+                {t('hero.ctaPrimary')}
+                <ArrowRightIcon width={18} height={18} />
+              </Link>
+              <Link href="/login" className="btn btn--secondary btn--lg">
+                {t('hero.ctaSecondary')}
+              </Link>
+            </div>
+            <p className={styles.note}>{t('hero.note')}</p>
+          </div>
+          <div className={styles.heroVisual}>
+            <HeroMock />
+          </div>
         </div>
       </section>
 
       {/* Channels */}
-      <section className={styles.section} aria-labelledby="channels-title">
-        <h2 id="channels-title" className={styles.h2}>
-          {t('channels.title')}
-        </h2>
-        <p className={styles.lead}>{t('channels.body')}</p>
+      <section className={`container ${styles.section}`} aria-labelledby="channels-title">
+        <div className={styles.sectionHead}>
+          <h2 id="channels-title" className={styles.h2}>
+            {t('channels.title')}
+          </h2>
+          <p className={styles.lead}>{t('channels.body')}</p>
+        </div>
         <ul className={styles.channels}>
-          {PLATFORMS.map((name) => (
-            <li key={name} className={styles.channel}>
-              {name}
-            </li>
-          ))}
+          {PLATFORMS.map(([id, name]) => {
+            const Glyph = PLATFORM_GLYPHS[id];
+            return (
+              <li key={id} className={styles.channel}>
+                <Glyph width={20} height={20} />
+                <span>{name}</span>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
-      {/* Workflows */}
-      <section className={styles.section} aria-labelledby="workflows-title">
-        <h2 id="workflows-title" className={styles.h2}>
-          {t('workflows.title')}
-        </h2>
-        <p className={styles.lead}>{t('workflows.body')}</p>
+      {/* Features */}
+      <section className={`container ${styles.section}`} aria-labelledby="features-title">
+        <div className={styles.sectionHead}>
+          <h2 id="features-title" className={styles.h2}>
+            {t('features.title')}
+          </h2>
+          <p className={styles.lead}>{t('features.subtitle')}</p>
+        </div>
         <div className={styles.cards}>
-          {(['item1', 'item2', 'item3'] as const).map((k) => (
-            <article key={k} className={styles.card}>
-              <h3 className={styles.cardTitle}>{t(`workflows.${k}Title`)}</h3>
-              <p className={styles.cardBody}>{t(`workflows.${k}Body`)}</p>
+          {FEATURES.map(([key, Icon]) => (
+            <article key={key} className={styles.card}>
+              <span className={styles.cardIcon}>
+                <Icon width={20} height={20} />
+              </span>
+              <h3 className={styles.cardTitle}>{t(`features.${key}.title`)}</h3>
+              <p className={styles.cardBody}>{t(`features.${key}.body`)}</p>
             </article>
           ))}
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className={styles.section} aria-labelledby="faq-title">
-        <h2 id="faq-title" className={styles.h2}>
-          {t('faq.title')}
-        </h2>
-        <dl className={styles.faq}>
-          {faqKeys.map(([q, a]) => (
-            <div key={q} className={styles.faqItem}>
-              <dt className={styles.faqQ}>{t(q)}</dt>
-              <dd className={styles.faqA}>{t(a)}</dd>
-            </div>
+      {/* Steps */}
+      <section className={`container ${styles.section}`} aria-labelledby="steps-title">
+        <div className={styles.sectionHead}>
+          <h2 id="steps-title" className={styles.h2}>
+            {t('steps.title')}
+          </h2>
+        </div>
+        <ol className={styles.steps}>
+          {(['s1', 's2', 's3'] as const).map((s, i) => (
+            <li key={s} className={styles.step}>
+              <span className={styles.stepNum}>{i + 1}</span>
+              <h3 className={styles.stepTitle}>{t(`steps.${s}.title`)}</h3>
+              <p className={styles.cardBody}>{t(`steps.${s}.body`)}</p>
+            </li>
           ))}
-        </dl>
+        </ol>
       </section>
-    </div>
+
+      {/* FAQ */}
+      <section className={`container ${styles.section}`} aria-labelledby="faq-title">
+        <div className={styles.sectionHead}>
+          <h2 id="faq-title" className={styles.h2}>
+            {t('faq.title')}
+          </h2>
+        </div>
+        <div className={styles.faq}>
+          {faqKeys.map(([q, a]) => (
+            <details key={q} className={styles.faqItem}>
+              <summary className={styles.faqQ}>{t(q)}</summary>
+              <p className={styles.faqA}>{t(a)}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className={`container ${styles.section}`}>
+        <div className={styles.ctaBand}>
+          <h2 className={styles.ctaTitle}>{t('cta.title')}</h2>
+          <p className={styles.ctaBody}>{t('cta.body')}</p>
+          <Link href="/register" className="btn btn--primary btn--lg">
+            {t('cta.button')}
+            <ArrowRightIcon width={18} height={18} />
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }

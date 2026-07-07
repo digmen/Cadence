@@ -1,4 +1,4 @@
-// PM2 process manager config for PostPost.
+// PM2 process manager config for Cadence.
 // Usage:
 //   cd backend && npm run build && npx prisma migrate deploy
 //   cd frontend && npm run build
@@ -7,7 +7,7 @@
 module.exports = {
   apps: [
     {
-      name: 'postpost-api',
+      name: 'cadence-api',
       cwd: './backend',
       script: 'dist/main.js',
       instances: 1,
@@ -21,7 +21,7 @@ module.exports = {
       },
     },
     {
-      name: 'postpost-web',
+      name: 'cadence-web',
       cwd: './frontend',
       // Use the local Next binary so no global install is required.
       script: 'node_modules/next/dist/bin/next',

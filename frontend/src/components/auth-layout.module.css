@@ -1,0 +1,76 @@
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: calc(100vh - 4rem);
+}
+@media (min-width: 56rem) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.formSide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-m);
+}
+.formWrap {
+  width: 100%;
+  max-width: 25rem;
+}
+
+/* Brand panel — only on wide screens */
+.panel {
+  display: none;
+  position: relative;
+  border-inline-start: 1px solid var(--border);
+  background:
+    radial-gradient(90% 70% at 80% 10%, color-mix(in srgb, var(--fg) 7%, transparent), transparent 60%),
+    var(--bg-subtle);
+  overflow: hidden;
+}
+@media (min-width: 56rem) {
+  .panel {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.panelInner {
+  padding: var(--space-xl);
+  max-width: 30rem;
+}
+.panelBrand {
+  color: var(--fg);
+  margin-block-end: var(--space-l);
+}
+.panelTitle {
+  font-size: var(--step-3);
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.panelBody {
+  margin-block-start: var(--space-s);
+  color: var(--fg-muted);
+  font-size: var(--step-1);
+}
+.panelGlyphs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin-block-start: var(--space-l);
+}
+.panelGlyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.6rem;
+  block-size: 2.6rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: var(--shadow-xs);
+}

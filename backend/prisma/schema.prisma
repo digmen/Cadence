@@ -1,4 +1,4 @@
-// PostPost database schema
+// Cadence database schema
 generator client {
   provider = "prisma-client-js"
 }
