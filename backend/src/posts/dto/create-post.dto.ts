@@ -28,4 +28,10 @@ export class CreatePostDto {
   @IsOptional()
   @IsBoolean()
   publishNow?: boolean;
+
+  /** Ids of previously-uploaded media (images) to attach, in display order. */
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  mediaIds?: string[];
 }

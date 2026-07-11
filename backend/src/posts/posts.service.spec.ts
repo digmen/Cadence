@@ -2,6 +2,7 @@ import { PostsService } from './posts.service';
 import type { PrismaService } from '../prisma/prisma.service';
 import type { AccountsService } from '../accounts/accounts.service';
 import type { ConnectorRegistry } from '../accounts/connectors/connector.registry';
+import type { MediaService } from './media.service';
 
 function makeDeps() {
   const prisma = {
@@ -15,12 +16,18 @@ function makeDeps() {
     persistRotatedTokens: jest.fn(),
   };
   const registry = { get: jest.fn().mockReturnValue({ publish }) };
+  const media = {
+    loadForPublish: jest.fn().mockResolvedValue([]),
+    attachToPost: jest.fn(),
+    toView: jest.fn((m: unknown) => m),
+  };
   const service = new PostsService(
     prisma as unknown as PrismaService,
     accounts as unknown as AccountsService,
     registry as unknown as ConnectorRegistry,
+    media as unknown as MediaService,
   );
-  return { prisma, publish, accounts, registry, service };
+  return { prisma, publish, accounts, registry, media, service };
 }
 
 describe('PostsService', () => {
@@ -34,6 +41,7 @@ describe('PostsService', () => {
       scheduledAt: new Date(Date.now() + 3600_000),
       createdAt: new Date(),
       targets: [{ id: 't1', platform: 'bluesky', status: 'scheduled', externalUrl: null, error: null, publishedAt: null }],
+      media: [],
     });
 
     const view = await service.create('u1', {
@@ -71,6 +79,7 @@ describe('PostsService', () => {
         ...loaded,
         status: 'published',
         targets: [{ id: 't1', platform: 'bluesky', status: 'published', externalUrl: 'https://bsky.app/x', error: null, publishedAt: new Date() }],
+        media: [],
       }); // view()
     publish.mockResolvedValue({ externalId: 'cid', externalUrl: 'https://bsky.app/x', updatedTokens: { accessToken: 'a2' } });
     prisma.postTarget.findMany.mockResolvedValue([{ status: 'published' }]);
@@ -96,7 +105,7 @@ describe('PostsService', () => {
     };
     prisma.post.findUnique
       .mockResolvedValueOnce(loaded)
-      .mockResolvedValueOnce({ ...loaded, status: 'failed', targets: [{ id: 't1', platform: 'bluesky', status: 'failed', externalUrl: null, error: 'boom', publishedAt: null }] });
+      .mockResolvedValueOnce({ ...loaded, status: 'failed', targets: [{ id: 't1', platform: 'bluesky', status: 'failed', externalUrl: null, error: 'boom', publishedAt: null }], media: [] });
     publish.mockRejectedValue(new Error('boom'));
     prisma.postTarget.findMany.mockResolvedValue([{ status: 'failed' }]);
 

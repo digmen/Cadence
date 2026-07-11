@@ -1,8 +1,9 @@
 import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
-import type { Platform, Post, PostStatus, PostTarget } from '@prisma/client';
+import type { Platform, Post, PostMedia, PostStatus, PostTarget } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { AccountsService } from '../accounts/accounts.service';
 import { ConnectorRegistry } from '../accounts/connectors/connector.registry';
+import { MediaService, type MediaView } from './media.service';
 
 export interface PostTargetView {
   id: string;
@@ -11,6 +12,9 @@ export interface PostTargetView {
   externalUrl: string | null;
   error: string | null;
   publishedAt: Date | null;
+  likeCount: number | null;
+  repostCount: number | null;
+  replyCount: number | null;
 }
 export interface PostView {
   id: string;
@@ -19,6 +23,7 @@ export interface PostView {
   scheduledAt: Date | null;
   createdAt: Date;
   targets: PostTargetView[];
+  media: MediaView[];
 }
 
 interface CreateInput {
@@ -26,7 +31,10 @@ interface CreateInput {
   connectionIds: string[];
   scheduledAt?: string;
   publishNow?: boolean;
+  mediaIds?: string[];
 }
+
+type PostWithRelations = Post & { targets: PostTarget[]; media: PostMedia[] };
 
 @Injectable()
 export class PostsService {
@@ -36,9 +44,10 @@ export class PostsService {
     private readonly prisma: PrismaService,
     private readonly accounts: AccountsService,
     private readonly registry: ConnectorRegistry,
+    private readonly media: MediaService,
   ) {}
 
-  private toView(post: Post & { targets: PostTarget[] }): PostView {
+  private toView(post: PostWithRelations): PostView {
     return {
       id: post.id,
       text: post.text,
@@ -52,12 +61,19 @@ export class PostsService {
         externalUrl: t.externalUrl,
         error: t.error,
         publishedAt: t.publishedAt,
+        likeCount: t.likeCount,
+        repostCount: t.repostCount,
+        replyCount: t.replyCount,
       })),
+      media: [...post.media].sort((a, b) => a.order - b.order).map((m) => this.media.toView(m)),
     };
   }
 
   private async view(postId: string): Promise<PostView> {
-    const post = await this.prisma.post.findUnique({ where: { id: postId }, include: { targets: true } });
+    const post = await this.prisma.post.findUnique({
+      where: { id: postId },
+      include: { targets: true, media: true },
+    });
     if (!post) throw new NotFoundException('Post not found');
     return this.toView(post);
   }
@@ -89,13 +105,18 @@ export class PostsService {
           })),
         },
       },
-      include: { targets: true },
+      include: { targets: true, media: true },
     });
+
+    if (input.mediaIds?.length) {
+      await this.media.attachToPost(userId, post.id, input.mediaIds);
+    }
 
     if (!isScheduled && (input.publishNow ?? true)) {
       return this.publishPost(post.id);
     }
-    return this.toView(post);
+    // Re-read when media was attached (so the returned view includes it); otherwise reuse `post`.
+    return input.mediaIds?.length ? this.view(post.id) : this.toView(post);
   }
 
   /** Publish a post to all of its targets, updating statuses per target and in aggregate. */
@@ -105,12 +126,14 @@ export class PostsService {
 
     await this.prisma.post.update({ where: { id: postId }, data: { status: 'publishing' } });
 
+    const media = await this.media.loadForPublish(postId);
+
     for (const target of post.targets) {
       await this.prisma.postTarget.update({ where: { id: target.id }, data: { status: 'publishing' } });
       try {
         const ctx = await this.accounts.getPublishContext(post.userId, target.connectionId);
         const connector = this.registry.get(ctx.platform);
-        const result = await connector.publish(ctx.tokens, { content: post.text });
+        const result = await connector.publish(ctx.tokens, { content: post.text, media });
         if (result.updatedTokens) {
           await this.accounts.persistRotatedTokens(target.connectionId, result.updatedTokens);
         }
@@ -182,7 +205,7 @@ export class PostsService {
   async list(userId: string): Promise<PostView[]> {
     const posts = await this.prisma.post.findMany({
       where: { userId },
-      include: { targets: true },
+      include: { targets: true, media: true },
       orderBy: { createdAt: 'desc' },
       take: 50,
     });
