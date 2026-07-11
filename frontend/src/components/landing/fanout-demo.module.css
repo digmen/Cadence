@@ -1,0 +1,112 @@
+.stage {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-l);
+  padding: var(--space-l) var(--space-m);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(70% 90% at 50% 0%, var(--accent-subtle), transparent 65%),
+    var(--surface);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+/* Connector rays from the post down to the tiles. */
+.stage::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 9.5rem;
+  inset-inline: 12%;
+  block-size: 3.2rem;
+  background:
+    linear-gradient(to bottom, var(--accent-border), transparent) center / 1px 100% no-repeat,
+    linear-gradient(to bottom, var(--accent-border), transparent) 20% 0 / 1px 100% no-repeat,
+    linear-gradient(to bottom, var(--accent-border), transparent) 80% 0 / 1px 100% no-repeat;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.post {
+  display: grid;
+  gap: 0.45rem;
+  inline-size: min(20rem, 100%);
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  z-index: 1;
+}
+.postLabel {
+  font-size: var(--step--2);
+  font-weight: 640;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--fg-subtle);
+}
+.postLine {
+  block-size: 0.6rem;
+  inline-size: 85%;
+  border-radius: var(--radius-full);
+  background: var(--surface-hover);
+}
+.postLineSm {
+  block-size: 0.6rem;
+  inline-size: 55%;
+  border-radius: var(--radius-full);
+  background: var(--surface-hover);
+}
+.postBtn {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-block-start: 0.2rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: var(--step--2);
+  font-weight: 620;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(3.4rem, 4.4rem));
+  gap: var(--space-s);
+  z-index: 1;
+}
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(8, minmax(3.4rem, 4.6rem));
+  }
+}
+
+.tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--fg);
+}
+.tick {
+  position: absolute;
+  inset-block-start: -0.35rem;
+  inset-inline-end: -0.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--accent-fg);
+  border: 2px solid var(--surface);
+}

@@ -1,0 +1,40 @@
+.wrap {
+  padding-block: var(--space-xl) var(--space-2xl);
+  max-width: var(--maxw-prose);
+}
+
+.head {
+  margin-block-end: var(--space-l);
+}
+.title {
+  font-size: var(--step-3);
+  font-weight: 680;
+  letter-spacing: -0.03em;
+}
+.updated {
+  margin-block-start: var(--space-2xs);
+  color: var(--fg-subtle);
+  font-size: var(--step--1);
+}
+.intro {
+  margin-block-start: var(--space-s);
+  color: var(--fg-muted);
+  font-size: var(--step-1);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-m);
+}
+.section {
+  padding-block-start: var(--space-m);
+  border-block-start: 1px solid var(--border);
+}
+.h2 {
+  font-size: var(--step-1);
+  font-weight: 640;
+}
+.p {
+  margin-block-start: var(--space-2xs);
+  color: var(--fg-muted);
+}

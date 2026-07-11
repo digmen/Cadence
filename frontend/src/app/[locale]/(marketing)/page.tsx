@@ -2,8 +2,13 @@ import { useTranslations } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { HeroMock } from '@/components/landing/hero-mock';
+import { FanoutDemo } from '@/components/landing/fanout-demo';
+import { Accordion } from '@/components/accordion';
+import { Reveal, FadeIn } from '@/components/motion';
 import { PLATFORM_GLYPHS, CalendarIcon, LayersIcon, CodeIcon, SparkIcon, ArrowRightIcon } from '@/components/icons';
 import styles from './page.module.css';
+
+const ABOUT_POINTS = ['p1', 'p2', 'p3'] as const;
 
 const PLATFORMS = [
   ['instagram', 'Instagram'],
@@ -82,85 +87,139 @@ function Sections() {
       <section className={styles.hero}>
         <div className={`container ${styles.heroGrid}`}>
           <div className={styles.heroCopy}>
-            <span className="eyebrow">{t('hero.kicker')}</span>
-            <h1 className={styles.title}>{t('hero.title')}</h1>
-            <p className={styles.subtitle}>{t('hero.subtitle')}</p>
-            <div className={styles.actions}>
-              <Link href="/register" className="btn btn--primary btn--lg">
-                {t('hero.ctaPrimary')}
-                <ArrowRightIcon width={18} height={18} />
-              </Link>
-              <Link href="/login" className="btn btn--secondary btn--lg">
-                {t('hero.ctaSecondary')}
-              </Link>
-            </div>
-            <p className={styles.note}>{t('hero.note')}</p>
+            <FadeIn>
+              <span className="eyebrow">{t('hero.kicker')}</span>
+            </FadeIn>
+            <FadeIn delay={0.08}>
+              <h1 className={styles.title}>{t('hero.title')}</h1>
+            </FadeIn>
+            <FadeIn delay={0.16}>
+              <p className={styles.subtitle}>{t('hero.subtitle')}</p>
+            </FadeIn>
+            <FadeIn delay={0.24}>
+              <div className={styles.actions}>
+                <Link href="/register" className="btn btn--primary btn--lg">
+                  {t('hero.ctaPrimary')}
+                  <ArrowRightIcon width={18} height={18} />
+                </Link>
+                <Link href="/login" className="btn btn--secondary btn--lg">
+                  {t('hero.ctaSecondary')}
+                </Link>
+              </div>
+            </FadeIn>
+            <FadeIn delay={0.32}>
+              <div className={styles.trust}>
+                <span className={styles.trustGlyphs} aria-hidden="true">
+                  {PLATFORMS.map(([id]) => {
+                    const Glyph = PLATFORM_GLYPHS[id];
+                    return <Glyph key={id} width={15} height={15} />;
+                  })}
+                </span>
+                <span className={styles.note}>{t('hero.note')}</span>
+              </div>
+            </FadeIn>
           </div>
-          <div className={styles.heroVisual}>
+          <FadeIn className={styles.heroVisual} delay={0.15}>
             <HeroMock />
-          </div>
+          </FadeIn>
         </div>
       </section>
 
-      {/* Channels */}
-      <section className={`container ${styles.section}`} aria-labelledby="channels-title">
-        <div className={styles.sectionHead}>
-          <h2 id="channels-title" className={styles.h2}>
-            {t('channels.title')}
-          </h2>
-          <p className={styles.lead}>{t('channels.body')}</p>
-        </div>
-        <ul className={styles.channels}>
-          {PLATFORMS.map(([id, name]) => {
-            const Glyph = PLATFORM_GLYPHS[id];
-            return (
-              <li key={id} className={styles.channel}>
-                <Glyph width={20} height={20} />
-                <span>{name}</span>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      {/* Outcomes — what you actually get */}
+      <Reveal>
+        <section className={`container ${styles.section}`} aria-labelledby="outcomes-title">
+          <div className={styles.sectionHead}>
+            <h2 id="outcomes-title" className={styles.h2}>
+              {t('outcomes.title')}
+            </h2>
+          </div>
+          <div className={styles.outcomes}>
+            {(['o1', 'o2', 'o3'] as const).map((o) => (
+              <article key={o} className={styles.outcome}>
+                <span className={styles.outcomeNum}>{t(`outcomes.${o}.num`)}</span>
+                <h3 className={styles.cardTitle}>{t(`outcomes.${o}.title`)}</h3>
+                <p className={styles.cardBody}>{t(`outcomes.${o}.body`)}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      </Reveal>
+
+      {/* Fan-out — one post, every network */}
+      <Reveal>
+        <section className={`container ${styles.section}`} aria-labelledby="fanout-title">
+          <div className={styles.sectionHead}>
+            <h2 id="fanout-title" className={styles.h2}>
+              {t('fanout.title')}
+            </h2>
+            <p className={styles.lead}>{t('fanout.body')}</p>
+          </div>
+          <FanoutDemo />
+        </section>
+      </Reveal>
 
       {/* Features */}
-      <section className={`container ${styles.section}`} aria-labelledby="features-title">
-        <div className={styles.sectionHead}>
-          <h2 id="features-title" className={styles.h2}>
-            {t('features.title')}
-          </h2>
-          <p className={styles.lead}>{t('features.subtitle')}</p>
-        </div>
-        <div className={styles.cards}>
-          {FEATURES.map(([key, Icon]) => (
-            <article key={key} className={styles.card}>
-              <span className={styles.cardIcon}>
-                <Icon width={20} height={20} />
-              </span>
-              <h3 className={styles.cardTitle}>{t(`features.${key}.title`)}</h3>
-              <p className={styles.cardBody}>{t(`features.${key}.body`)}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <Reveal>
+        <section className={`container ${styles.section}`} aria-labelledby="features-title">
+          <div className={styles.sectionHead}>
+            <h2 id="features-title" className={styles.h2}>
+              {t('features.title')}
+            </h2>
+            <p className={styles.lead}>{t('features.subtitle')}</p>
+          </div>
+          <div className={styles.cards}>
+            {FEATURES.map(([key, Icon]) => (
+              <article key={key} className={styles.card}>
+                <span className={styles.cardIcon}>
+                  <Icon width={20} height={20} />
+                </span>
+                <h3 className={styles.cardTitle}>{t(`features.${key}.title`)}</h3>
+                <p className={styles.cardBody}>{t(`features.${key}.body`)}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      </Reveal>
 
       {/* Steps */}
-      <section className={`container ${styles.section}`} aria-labelledby="steps-title">
-        <div className={styles.sectionHead}>
-          <h2 id="steps-title" className={styles.h2}>
-            {t('steps.title')}
-          </h2>
-        </div>
-        <ol className={styles.steps}>
-          {(['s1', 's2', 's3'] as const).map((s, i) => (
-            <li key={s} className={styles.step}>
-              <span className={styles.stepNum}>{i + 1}</span>
-              <h3 className={styles.stepTitle}>{t(`steps.${s}.title`)}</h3>
-              <p className={styles.cardBody}>{t(`steps.${s}.body`)}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Reveal>
+        <section className={`container ${styles.section}`} aria-labelledby="steps-title">
+          <div className={styles.sectionHead}>
+            <h2 id="steps-title" className={styles.h2}>
+              {t('steps.title')}
+            </h2>
+          </div>
+          <ol className={styles.steps}>
+            {(['s1', 's2', 's3'] as const).map((s, i) => (
+              <li key={s} className={styles.step}>
+                <span className={styles.stepNum}>{i + 1}</span>
+                <h3 className={styles.stepTitle}>{t(`steps.${s}.title`)}</h3>
+                <p className={styles.cardBody}>{t(`steps.${s}.body`)}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </Reveal>
+
+      {/* About */}
+      <Reveal>
+        <section className={`container ${styles.section}`} aria-labelledby="about-title">
+          <div className={styles.sectionHead}>
+            <h2 id="about-title" className={styles.h2}>
+              {t('about.title')}
+            </h2>
+            <p className={styles.lead}>{t('about.lead')}</p>
+          </div>
+          <div className={styles.cards}>
+            {ABOUT_POINTS.map((p) => (
+              <article key={p} className={styles.card}>
+                <h3 className={styles.cardTitle}>{t(`about.${p}.title`)}</h3>
+                <p className={styles.cardBody}>{t(`about.${p}.body`)}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      </Reveal>
 
       {/* FAQ */}
       <section className={`container ${styles.section}`} aria-labelledby="faq-title">
@@ -169,15 +228,26 @@ function Sections() {
             {t('faq.title')}
           </h2>
         </div>
-        <div className={styles.faq}>
-          {faqKeys.map(([q, a]) => (
-            <details key={q} className={styles.faqItem}>
-              <summary className={styles.faqQ}>{t(q)}</summary>
-              <p className={styles.faqA}>{t(a)}</p>
-            </details>
-          ))}
-        </div>
+        <Accordion items={faqKeys.map(([q, a]) => ({ q: t(q), a: t(a) }))} />
       </section>
+
+      {/* Pricing teaser */}
+      <Reveal>
+        <section className={`container ${styles.section}`} aria-labelledby="pricing-teaser-title">
+          <div className={styles.pricingTeaser}>
+            <div>
+              <h2 id="pricing-teaser-title" className={styles.h2}>
+                {t('pricingTeaser.title')}
+              </h2>
+              <p className={styles.lead}>{t('pricingTeaser.body')}</p>
+            </div>
+            <Link href="/pricing" className="btn btn--secondary btn--lg">
+              {t('pricingTeaser.cta')}
+              <ArrowRightIcon width={18} height={18} />
+            </Link>
+          </div>
+        </section>
+      </Reveal>
 
       {/* Final CTA */}
       <section className={`container ${styles.section}`}>

@@ -1,16 +1,33 @@
 /* ── Hero ── */
 .hero {
   position: relative;
-  padding-block: var(--space-xl) var(--space-l);
+  padding-block: var(--space-xl) var(--space-xl);
   overflow: hidden;
 }
+/* Soft accent glow, biased toward the mock side. */
 .hero::before {
   content: '';
   position: absolute;
-  inset: -30% 0 auto 0;
-  height: 70%;
-  background: radial-gradient(55% 60% at 50% 0%, var(--accent-subtle), transparent 70%);
+  inset: -25% -10% auto 20%;
+  height: 90%;
+  background: radial-gradient(50% 55% at 70% 30%, var(--accent-subtle), transparent 70%);
   pointer-events: none;
+}
+/* Faint dot grid that fades out toward the bottom — depth instead of empty space. */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 75%);
+  pointer-events: none;
+}
+.heroGrid,
+.heroCopy,
+.heroVisual {
+  position: relative;
+  z-index: 1;
 }
 
 .heroGrid {
@@ -48,8 +65,21 @@
   gap: var(--space-xs);
   margin-block-start: var(--space-m);
 }
+/* Trust row under the CTAs: the 8 supported networks + the no-card note. */
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+  margin-block-start: var(--space-m);
+}
+.trustGlyphs {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--fg-subtle);
+}
 .note {
-  margin-block-start: var(--space-xs);
   font-size: var(--step--1);
   color: var(--fg-subtle);
 }
@@ -99,6 +129,31 @@
 .channel:hover {
   border-color: var(--border-strong);
   box-shadow: var(--shadow-sm);
+}
+
+/* ── Outcomes ── */
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-s);
+}
+.outcome {
+  padding: var(--space-m);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(90% 80% at 15% 0%, var(--accent-subtle), transparent 55%),
+    var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.outcomeNum {
+  display: block;
+  font-size: var(--step-3);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--accent-text);
+  margin-block-end: var(--space-2xs);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ── Feature cards ── */
@@ -216,6 +271,23 @@
 .faqA {
   padding: 0 var(--space-m) var(--space-s);
   color: var(--fg-muted);
+}
+
+/* ── Pricing teaser ── */
+.pricingTeaser {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding: var(--space-l) var(--space-m);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.pricingTeaser .lead {
+  margin-block-start: var(--space-2xs);
 }
 
 /* ── Final CTA band ── */

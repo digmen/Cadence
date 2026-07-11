@@ -10,7 +10,11 @@
     "register": "Sign up",
     "dashboard": "Dashboard",
     "language": "Language",
-    "theme": "Toggle theme"
+    "theme": "Toggle theme",
+    "pricing": "Pricing",
+    "guide": "Guide",
+    "about": "About",
+    "developers": "Developers"
   },
   "landing": {
     "hero": {
@@ -27,7 +31,8 @@
       "draft": "Draft",
       "today": "Today, 9:00",
       "tomorrow": "Tomorrow, 12:30",
-      "caption": "Product launch teaser ✨"
+      "caption": "Product launch teaser ✨",
+      "trial": "21 days left"
     },
     "channels": {
       "title": "Manage all your channels",
@@ -55,9 +60,18 @@
     },
     "steps": {
       "title": "Live in three steps",
-      "s1": { "title": "Connect accounts", "body": "Link the networks you publish to in a couple of clicks." },
-      "s2": { "title": "Compose & schedule", "body": "Write once, pick your platforms, choose a time." },
-      "s3": { "title": "Grow on autopilot", "body": "Cadence publishes on schedule while you focus on content." }
+      "s1": {
+        "title": "Connect accounts",
+        "body": "Link the networks you publish to in a couple of clicks."
+      },
+      "s2": {
+        "title": "Compose & schedule",
+        "body": "Write once, pick your platforms, choose a time."
+      },
+      "s3": {
+        "title": "Grow on autopilot",
+        "body": "Cadence publishes on schedule while you focus on content."
+      }
     },
     "faq": {
       "title": "Frequently asked questions",
@@ -72,6 +86,50 @@
       "title": "Find your publishing cadence",
       "body": "Connect your accounts and schedule your first posts in minutes.",
       "button": "Get started"
+    },
+    "about": {
+      "title": "Built by operators, for operators",
+      "lead": "Cadence is an independent product from a tiny team obsessed with calm, reliable publishing — no bloat, no lock‑in, just one fast place to plan and ship across every channel.",
+      "p1": {
+        "title": "Own your cadence",
+        "body": "Plan once and publish everywhere on a rhythm your audience can count on."
+      },
+      "p2": {
+        "title": "Private by default",
+        "body": "Your tokens are encrypted and your data is yours — we never post without you."
+      },
+      "p3": {
+        "title": "Built to extend",
+        "body": "A clean API and agent hooks let you automate publishing however you like."
+      }
+    },
+    "pricingTeaser": {
+      "title": "Pricing that pays for itself",
+      "body": "Start free for a week, then from $15/mo. No contracts, cancel anytime.",
+      "cta": "See pricing"
+    },
+    "outcomes": {
+      "title": "What you actually get",
+      "o1": {
+        "num": "8 → 1",
+        "title": "Every network, one post",
+        "body": "Write once — Cadence fans it out to all your connected accounts at the right time."
+      },
+      "o2": {
+        "num": "~5 h",
+        "title": "Saved every week",
+        "body": "No more logging into eight apps. Plan a week of content in one sitting."
+      },
+      "o3": {
+        "num": "0",
+        "title": "Spreadsheets needed",
+        "body": "Activity heatmap and engagement charts are built in — see what works at a glance."
+      }
+    },
+    "fanout": {
+      "title": "One post. Every network.",
+      "body": "Press publish once — Cadence delivers it everywhere you are.",
+      "postLabel": "Your post"
     }
   },
   "auth": {
@@ -97,7 +155,9 @@
     "errorGeneric": "Something went wrong. Please try again.",
     "providerDisabled": "This provider isn't configured yet.",
     "panelTitle": "Publish everywhere, on schedule.",
-    "panelBody": "One calm workspace for every social channel — schedule, automate, and grow."
+    "panelBody": "One calm workspace for every social channel — schedule, automate, and grow.",
+    "orContinueWith": "or continue with",
+    "invited": "You were invited 🎉 You get +14 bonus days when you sign up."
   },
   "dashboard": {
     "title": "Connected accounts",
@@ -105,13 +165,16 @@
     "connect": "Connect",
     "connected": "Connected",
     "disconnect": "Disconnect",
+    "disconnecting": "Disconnecting…",
+    "disconnectError": "Couldn't disconnect. Please try again.",
     "demoBadge": "Demo",
     "empty": "No platforms match your search.",
     "searchTitle": "Find a platform",
     "searchPlaceholder": "Search platforms…",
     "logout": "Log out",
     "loading": "Loading…",
-    "connectedCount": "{count} connected"
+    "connectedCount": "{count} connected",
+    "backToAccounts": "All accounts"
   },
   "compose": {
     "title": "New post",
@@ -124,14 +187,22 @@
     "submitSchedule": "Schedule post",
     "publishing": "Publishing…",
     "charsLeft": "{count} left",
-    "errorText": "Write something first.",
+    "connectCta": "Connect an account",
+    "close": "Close",
+    "addImage": "Add image",
+    "uploading": "Uploading…",
+    "removeMedia": "Remove",
+    "errorText": "Write something or attach an image first.",
     "errorAccounts": "Select at least one account.",
+    "errorMedia": "Couldn't upload that image.",
     "errorGeneric": "Could not create the post."
   },
   "posts": {
-    "title": "Recent posts",
-    "empty": "No posts yet — write your first one above.",
+    "title": "Publishing queue",
+    "empty": "Nothing here yet — hit New post to schedule your first one.",
     "view": "View post",
+    "refresh": "Refresh metrics",
+    "refreshing": "Refreshing…",
     "scheduledFor": "Scheduled for {time}",
     "status": {
       "draft": "Draft",
@@ -139,7 +210,8 @@
       "publishing": "Publishing",
       "published": "Published",
       "failed": "Failed"
-    }
+    },
+    "emptyCta": "Create your first post"
   },
   "bluesky": {
     "title": "Connect Bluesky",
@@ -153,9 +225,405 @@
     "cancel": "Cancel",
     "error": "Could not connect. Check your handle and app password."
   },
+  "connect": {
+    "howTo": "How to connect",
+    "oauthReady": "1-click",
+    "title": "Connect {platform}",
+    "demoIntro": "{platform} needs a developer app before it can post. Set it up once:",
+    "step1": "Create a developer app in the {platform} developer portal.",
+    "step2": "Add this redirect URL to the app: {redirect}",
+    "step3": "Copy the app's Client ID & Secret into the server's .env, then restart it.",
+    "step4": "Come back here and press Connect — you'll be authorized in one click.",
+    "openDocs": "Open {platform} docs",
+    "connectDemo": "Add a demo account instead",
+    "close": "Close",
+    "note": "Publishing to {platform} may still require the platform's app review.",
+    "connected": "{platform} connected.",
+    "errorGeneric": "Couldn't connect ({platform}). Please try again.",
+    "notConnected": "Not connected yet",
+    "guideTitle": "How to connect {platform}",
+    "callbackUrl": "Callback URL (paste into the app settings)",
+    "envVar": "Backend .env variable",
+    "openConsole": "Open developer console",
+    "copy": "Copy",
+    "guides": {
+      "threads": {
+        "intro": "Threads publishes through a Meta developer app. One-time setup, ~10 minutes:",
+        "steps": [
+          "Open developers.facebook.com/apps and sign in with the Facebook account tied to your Threads profile.",
+          "Press “Create app”, choose the “Threads API” use case (called “Access the Threads API”), name the app anything.",
+          "In the app dashboard open “Threads API” → Settings and paste the Callback URL below into “Redirect Callback URLs”.",
+          "Go to App settings → Basic and copy the App ID and App secret.",
+          "Put them into backend/.env as META_APP_ID and META_APP_SECRET, then restart the backend.",
+          "Return here and press Connect — Threads will ask you to authorize once, and you are done."
+        ]
+      },
+      "instagram": {
+        "intro": "Instagram publishing runs through the same Meta developer app (a Business/Creator IG account is required):",
+        "steps": [
+          "Open developers.facebook.com/apps and create (or reuse) a Meta app with the “Instagram” use case.",
+          "Add the “Instagram API” product and paste the Callback URL below into its OAuth redirect settings.",
+          "Make sure your Instagram account is Professional (Business or Creator) — Settings → Account type in the IG app.",
+          "Copy the App ID / App secret from App settings → Basic.",
+          "Save them as META_APP_ID and META_APP_SECRET in backend/.env and restart the backend.",
+          "Press Connect here and approve access once."
+        ]
+      },
+      "facebook": {
+        "intro": "Facebook Page publishing uses a Meta developer app with the Pages products:",
+        "steps": [
+          "Open developers.facebook.com/apps and create a Meta app (type Business).",
+          "Add the “Facebook Login for Business” product and paste the Callback URL below into Valid OAuth Redirect URIs.",
+          "You need a Facebook Page you manage — posts go to a Page, not a personal profile.",
+          "Copy the App ID / App secret from App settings → Basic.",
+          "Save them as META_APP_ID and META_APP_SECRET in backend/.env and restart the backend.",
+          "Press Connect and pick the Page to authorize."
+        ]
+      },
+      "x": {
+        "intro": "X (Twitter) needs a (free) developer account and an app with OAuth 2.0:",
+        "steps": [
+          "Open developer.x.com → Developer Portal and create a Project + App (Free tier is enough to start).",
+          "In the app’s “User authentication settings” press Set up: type Web App, enable OAuth 2.0 with PKCE.",
+          "Paste the Callback URL below into “Callback URI / Redirect URL”; any website URL for the rest.",
+          "Request scopes tweet.read, tweet.write, users.read, offline.access.",
+          "Copy the OAuth 2.0 Client ID and Client Secret into backend/.env as X_CLIENT_ID and X_CLIENT_SECRET, restart the backend.",
+          "Press Connect here and authorize your X account."
+        ]
+      },
+      "linkedin": {
+        "intro": "LinkedIn uses a developer app with the “Share on LinkedIn” product:",
+        "steps": [
+          "Open linkedin.com/developers/apps and press “Create app” (you’ll need a LinkedIn Page to attach it to).",
+          "On the Products tab request “Share on LinkedIn” and “Sign In with LinkedIn using OpenID Connect”.",
+          "On the Auth tab paste the Callback URL below into “Authorized redirect URLs”.",
+          "Copy the Client ID and Client Secret from the Auth tab.",
+          "Save them as LINKEDIN_CLIENT_ID and LINKEDIN_CLIENT_SECRET in backend/.env, restart the backend.",
+          "Press Connect and approve."
+        ]
+      },
+      "tiktok": {
+        "intro": "TikTok requires a developer app with Login Kit + Content Posting API:",
+        "steps": [
+          "Open developers.tiktok.com/apps and create an app.",
+          "Add the products “Login Kit” and “Content Posting API”.",
+          "Paste the Callback URL below into Login Kit → Redirect URI.",
+          "Copy the Client Key and Client Secret.",
+          "Save them as TIKTOK_CLIENT_ID and TIKTOK_CLIENT_SECRET in backend/.env, restart the backend.",
+          "Press Connect — note TikTok reviews apps before public posting is allowed."
+        ]
+      },
+      "youtube": {
+        "intro": "YouTube uses a Google Cloud OAuth client with the YouTube Data API:",
+        "steps": [
+          "Open console.cloud.google.com, create a project, and enable “YouTube Data API v3” (APIs & Services → Library).",
+          "Configure the OAuth consent screen (External, add yourself as a test user).",
+          "Create credentials → OAuth client ID → type “Web application”.",
+          "Paste the Callback URL below into “Authorized redirect URIs”.",
+          "Copy the Client ID and Client Secret into backend/.env as YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET, restart the backend.",
+          "Press Connect and authorize the Google account that owns the channel."
+        ]
+      },
+      "bluesky": {
+        "intro": "Bluesky is the easiest one — no developer app at all, just an app password:",
+        "steps": [
+          "Open bsky.app → Settings → Privacy and security → App Passwords.",
+          "Press “Add App Password”, name it “Cadence”, and copy the generated password.",
+          "Enter your handle (e.g. yourname.bsky.social) and that app password in the form above.",
+          "Press Connect — publishing works immediately, no review needed."
+        ]
+      }
+    }
+  },
+  "analytics": {
+    "title": "Analytics",
+    "subtitle": "Your posting activity and engagement across connected accounts.",
+    "range": "Time range",
+    "days": "{count}d",
+    "loading": "Loading analytics…",
+    "empty": "No posts yet. Publish something to see your activity here.",
+    "activityTitle": "Posting activity",
+    "activityCell": "{count} post(s) on {date}",
+    "less": "Less",
+    "more": "More",
+    "engagementTitle": "Engagement over time",
+    "noEngagement": "No engagement yet — metrics appear once your posts get likes, reposts or replies.",
+    "metric": {
+      "likes": "Likes",
+      "reposts": "Reposts",
+      "replies": "Replies"
+    },
+    "stat": {
+      "posts": "Posts",
+      "published": "Published",
+      "likes": "Likes",
+      "reposts": "Reposts",
+      "replies": "Replies"
+    }
+  },
+  "app": {
+    "loading": "Loading your workspace…",
+    "nav": {
+      "overview": "Overview",
+      "analytics": "Analytics",
+      "accounts": "Accounts",
+      "settings": "Settings",
+      "newPost": "New post",
+      "menu": "Open menu",
+      "referrals": "Referrals"
+    },
+    "profile": {
+      "signedInAs": "Signed in as",
+      "language": "Language",
+      "theme": "Theme",
+      "settings": "Settings",
+      "logout": "Log out"
+    },
+    "overview": {
+      "title": "Overview",
+      "subtitle": "Compose once and publish across every connected account — now or on a schedule.",
+      "newPost": "New post"
+    },
+    "settings": {
+      "title": "Settings",
+      "subtitle": "Manage your profile and workspace preferences.",
+      "profile": "Profile",
+      "preferences": "Preferences",
+      "name": "Name",
+      "email": "Email",
+      "language": "Language",
+      "theme": "Theme"
+    },
+    "trial": {
+      "tooltip": "Your free trial — invite friends to extend it",
+      "daysLeft": "{count, plural, =0 {Trial ended} one {# day left} other {# days left}}"
+    }
+  },
   "footer": {
-    "privacy": "Privacy Policy & Terms of Service",
+    "privacy": "Privacy Policy",
     "by": "by",
-    "brand": "Tactical Launch"
+    "brand": "Digmen",
+    "terms": "Terms of Service",
+    "pricing": "Pricing",
+    "about": "About",
+    "developers": "Devbook"
+  },
+  "pricing": {
+    "badge": "7‑day free trial",
+    "title": "Simple, honest pricing",
+    "subtitle": "Try everything free for a week. Keep going only if Cadence pulls its weight — cancel anytime.",
+    "perksTitle": "What's included",
+    "features": [
+      "Unlimited connected accounts",
+      "Schedule & auto‑publish",
+      "Activity heatmap & engagement analytics",
+      "Image uploads",
+      "API & AI‑agent access",
+      "Priority support"
+    ],
+    "mostPopular": "Most popular",
+    "bestValue": "Best value",
+    "footnote": "Prices in USD. Taxes may apply. No card required to start your trial.",
+    "free": {
+      "name": "Free",
+      "price": "$0",
+      "period": "for 7 days",
+      "tagline": "Every feature, no card required.",
+      "cta": "Start free"
+    },
+    "monthly": {
+      "name": "Monthly",
+      "price": "$20",
+      "period": "/mo",
+      "tagline": "Full flexibility, cancel anytime.",
+      "cta": "Choose monthly"
+    },
+    "quarterly": {
+      "name": "Quarterly",
+      "price": "$48",
+      "period": "/3 mo",
+      "note": "$16/mo · save 20%",
+      "tagline": "A quarter of momentum for less.",
+      "cta": "Choose quarterly"
+    },
+    "annual": {
+      "name": "Annual",
+      "price": "$180",
+      "period": "/yr",
+      "note": "$15/mo · save 25%",
+      "tagline": "Best price for teams all‑in.",
+      "cta": "Choose annual"
+    }
+  },
+  "legal": {
+    "privacy": {
+      "title": "Privacy Policy",
+      "updated": "Last updated: July 2026",
+      "intro": "This Privacy Policy explains what Cadence collects, why, and the choices you have. We keep it short and practical.",
+      "sections": [
+        {
+          "h": "What we collect",
+          "b": "Account details you provide (name, email), the social accounts you connect, the posts and media you create, and basic usage/diagnostic data needed to run the service."
+        },
+        {
+          "h": "How we use it",
+          "b": "To publish on your behalf, show your history and analytics, secure your account, and improve Cadence. We do not sell your personal data."
+        },
+        {
+          "h": "Social account tokens",
+          "b": "Access tokens for connected networks are encrypted at rest (AES‑256‑GCM) and used only to publish and read metrics you request."
+        },
+        {
+          "h": "Cookies",
+          "b": "We use strictly‑necessary, httpOnly cookies for authentication. No third‑party advertising cookies."
+        },
+        {
+          "h": "Data retention",
+          "b": "We keep your data while your account is active. Delete your account and we remove your personal data, subject to legal obligations."
+        },
+        {
+          "h": "Your rights",
+          "b": "You can access, export, correct, or delete your data. Contact us and we will help."
+        },
+        {
+          "h": "Contact",
+          "b": "Questions? Reach the maintainer at github.com/digmen."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "updated": "Last updated: July 2026",
+      "intro": "These Terms govern your use of Cadence. By creating an account you agree to them.",
+      "sections": [
+        {
+          "h": "The service",
+          "b": "Cadence helps you compose, schedule, and publish content to social networks you connect, and view resulting analytics."
+        },
+        {
+          "h": "Your account",
+          "b": "You are responsible for your credentials and for activity under your account. Keep your password safe."
+        },
+        {
+          "h": "Acceptable use",
+          "b": "Do not use Cadence to break the law, spam, infringe rights, or violate the terms of the networks you connect."
+        },
+        {
+          "h": "Third‑party networks",
+          "b": "Publishing depends on external platforms and their APIs. We are not responsible for their availability, limits, or policy changes."
+        },
+        {
+          "h": "Billing",
+          "b": "Paid plans renew automatically until cancelled. The 7‑day trial is free; cancel before it ends to avoid charges."
+        },
+        {
+          "h": "Warranty & liability",
+          "b": "The service is provided “as is”, without warranties. To the extent permitted by law, our liability is limited."
+        },
+        {
+          "h": "Changes",
+          "b": "We may update these Terms; material changes will be announced in‑app. Continued use means acceptance."
+        }
+      ]
+    }
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "We use only essential cookies — to keep you signed in and remember your language. No tracking, no ads.",
+    "learnMore": "Privacy Policy",
+    "accept": "Got it"
+  },
+  "referrals": {
+    "title": "Invite friends, earn free time",
+    "subtitle": "Every friend who joins with your link extends your free trial. Nothing to pay.",
+    "daysLeft": "Trial days left",
+    "friends": "Friends joined",
+    "bonusDays": "Bonus days earned",
+    "yourLink": "Your invite link",
+    "linkLead": "Share it anywhere — you get +14 days for your first friend, +7 for each next one; they get +14 too.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "capNote": "Earn up to {cap} bonus days in total.",
+    "shareTitle": "Share Cadence on Bluesky",
+    "shareLead": "Post about Cadence to your connected Bluesky and get +7 days — one time.",
+    "shareCta": "Share & get +7 days",
+    "sharing": "Posting…",
+    "shareClaimed": "Shared — bonus claimed",
+    "shareNeedsBluesky": "Connect a Bluesky account first.",
+    "shareError": "Couldn't post right now. Please try again.",
+    "rule1": "+14 days for your first referral, +7 for each one after.",
+    "rule2": "+14 days for signing up with a friend's link.",
+    "rule3": "No payment required — this only extends your free trial."
+  },
+  "guide": {
+    "kicker": "Guide",
+    "title": "How to publish to every social network from one place",
+    "intro": "Cadence lets you write a post once and publish or schedule it across all your connected social accounts — Instagram, X, LinkedIn, TikTok, YouTube, Facebook, Threads and Bluesky — from a single dashboard. Here is how it works and answers to the questions people ask most.",
+    "ctaButton": "Start free",
+    "stepsTitle": "Publish everywhere in four steps",
+    "steps": {
+      "s1": {
+        "title": "Connect your accounts",
+        "body": "Link the networks you post to. Bluesky works today with an app password; others connect via OAuth as keys are added."
+      },
+      "s2": {
+        "title": "Write once",
+        "body": "Compose your post and attach images. Pick destinations with a checklist that remembers your usual choice."
+      },
+      "s3": {
+        "title": "Publish now or schedule",
+        "body": "Send immediately or pick a time — Cadence publishes to every selected network on schedule."
+      },
+      "s4": {
+        "title": "Track what lands",
+        "body": "See likes, reposts and replies per network, an activity heatmap and engagement charts, all in one place."
+      }
+    },
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "q1": "How do I publish to multiple social networks at once?",
+      "a1": "Connect each network once, then compose a single post and tick the destinations. Cadence sends it to all of them together — no copy‑pasting between apps.",
+      "q2": "Can I schedule posts across platforms?",
+      "a2": "Yes. Choose a date and time and Cadence publishes to every selected account at that moment. Your destination selection is remembered between posts.",
+      "q3": "Which social networks are supported?",
+      "a3": "Instagram, X (Twitter), LinkedIn, TikTok, YouTube, Facebook, Threads and Bluesky. Bluesky publishes today; the others light up as their API keys are configured.",
+      "q4": "How do I automate posting with AI or the API?",
+      "a4": "Cadence is API‑first, so an AI agent or your own script can create and schedule posts programmatically — the same actions the dashboard uses.",
+      "q5": "Does cross‑posting to Bluesky, X, Instagram and LinkedIn keep images?",
+      "a5": "Yes. Attach up to four images to a post and they are uploaded to each network that supports them, with the same caption.",
+      "q6": "How much does it cost?",
+      "a6": "Start with a free trial and extend it by inviting friends. Paid plans start at $15/mo on the annual plan — see the pricing page for details."
+    },
+    "ctaTitle": "Ready to post everywhere at once?",
+    "ctaBody": "Create your workspace in under a minute — no card required."
+  },
+  "about": {
+    "title": "About Cadence",
+    "lead": "A calm publishing tool built by one developer who was tired of posting the same thing eight times.",
+    "storyTitle": "Why it exists",
+    "story1": "Every creator knows the ritual: finish a post, then spend twenty minutes re-pasting it into Instagram, X, LinkedIn, Threads… and forget one anyway. Cadence started as a personal fix for that ritual.",
+    "story2": "It grew into a small, focused CRM: connect your accounts once, write once, publish or schedule everywhere, and see honest analytics. No bloat, no growth-hacking dark patterns — just the boring work automated.",
+    "valuesTitle": "Principles",
+    "authorTitle": "Who builds it",
+    "authorBody": "Cadence is designed and built by Digmen — a full-stack developer. The code, the roadmap and the support are one person who actually uses the product.",
+    "authorCta": "GitHub",
+    "contactTitle": "Say hello",
+    "contactBody": "Ideas, bugs, integrations you need? Open an issue on GitHub — it is read daily."
+  },
+  "devbook": {
+    "title": "Devbook — Cadence for developers",
+    "lead": "Everything in the dashboard is a plain REST API. Script it, wire it into your agents, or build your own client.",
+    "baseNote": "Base URL: your Cadence host (same origin as the app). Auth is cookie-based — call /auth/login once and reuse the cookie jar.",
+    "authTitle": "1 · Authenticate",
+    "authBody": "Register or log in; the response sets httpOnly cookies (pp_access / pp_refresh) that authenticate every later call.",
+    "postTitle": "2 · Publish a post",
+    "postBody": "Create a post for one or more connected accounts. publishNow sends it immediately; pass scheduledAt (ISO date) instead to queue it.",
+    "mediaTitle": "3 · Attach an image",
+    "mediaBody": "Upload media first (multipart), then reference the returned id in mediaIds when creating the post.",
+    "searchTitle": "4 · Search (HTTP QUERY)",
+    "searchBody": "The platform catalog is searchable with the body-carrying QUERY method — a nice fit for structured search criteria.",
+    "grpcTitle": "gRPC",
+    "grpcBody": "A publisher gRPC contract ships in proto/publisher.proto for machine-to-machine publishing on port 50051.",
+    "copy": "Copy"
   }
 }
