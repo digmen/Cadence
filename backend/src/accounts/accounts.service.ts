@@ -1,11 +1,16 @@
 import { BadRequestException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import type { Platform, SocialConnection } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CryptoService } from '../common/crypto/crypto.service';
+import { RedisService } from '../redis/redis.service';
 import { ConnectorRegistry } from './connectors/connector.registry';
+import { GenericOAuthConnector } from './connectors/oauth.base-connector';
 import type { OAuthTokens } from './connectors/social-connector.interface';
 import { PLATFORMS } from '../common/platforms';
+
+const OAUTH_STATE_TTL = 600; // seconds
+const base64url = (b: Buffer) => b.toString('base64url');
 
 export interface SafeConnection {
   id: string;
@@ -25,6 +30,7 @@ export class AccountsService {
     private readonly prisma: PrismaService,
     private readonly crypto: CryptoService,
     private readonly registry: ConnectorRegistry,
+    private readonly redis: RedisService,
   ) {}
 
   private toSafe(c: SocialConnection): SafeConnection {
@@ -54,12 +60,22 @@ export class AccountsService {
       select: { platform: true },
     });
     const connected = new Set(connections.map((c) => c.platform));
-    return PLATFORMS.map((p) => ({
-      id: p.id,
-      label: p.label,
-      connected: connected.has(p.id),
-      configured: this.registry.get(p.id).isConfigured(),
-    }));
+    return PLATFORMS.map((p) => {
+      const connector = this.registry.get(p.id);
+      const mode: 'credentials' | 'oauth' | 'demo' =
+        typeof connector.connectWithPassword === 'function'
+          ? 'credentials'
+          : connector.isConfigured()
+            ? 'oauth'
+            : 'demo';
+      return {
+        id: p.id,
+        label: p.label,
+        connected: connected.has(p.id),
+        configured: connector.isConfigured(),
+        mode,
+      };
+    });
   }
 
   /**
@@ -82,8 +98,8 @@ export class AccountsService {
       return { mode: 'credentials', platform };
     }
     if (connector.isConfigured()) {
-      const state = `${userId}:${randomUUID()}`;
-      return { mode: 'oauth', authorizationUrl: connector.getAuthorizationUrl(state) };
+      const authorizationUrl = await this.startOAuth(userId, platform);
+      return { mode: 'oauth', authorizationUrl };
     }
 
     const accessTokenEncrypted = this.crypto.encrypt(`demo-token-${randomUUID()}`);
@@ -106,6 +122,70 @@ export class AccountsService {
       },
     });
     return { mode: 'demo', connection: this.toSafe(connection) };
+  }
+
+  /**
+   * Begin an OAuth connect: persist state (and a PKCE verifier where required) in Redis, then
+   * return the platform's authorization URL for the browser to redirect to.
+   */
+  async startOAuth(userId: string, platform: Platform): Promise<string> {
+    const connector = this.registry.get(platform);
+    if (!(connector instanceof GenericOAuthConnector)) {
+      throw new BadRequestException(`${platform} does not use OAuth.`);
+    }
+    const state = randomUUID();
+    let codeChallenge: string | undefined;
+    let codeVerifier: string | undefined;
+    if (connector.usesPkce) {
+      codeVerifier = base64url(randomBytes(48));
+      codeChallenge = base64url(createHash('sha256').update(codeVerifier).digest());
+    }
+    await this.redis.setJson(`oauth:state:${state}`, { userId, platform, codeVerifier }, OAUTH_STATE_TTL);
+    return connector.getAuthorizationUrl(state, codeChallenge);
+  }
+
+  /** Complete an OAuth connect from the provider callback. Returns the owning user id. */
+  async handleOAuthCallback(platform: Platform, code: string, state: string): Promise<{ userId: string }> {
+    const key = `oauth:state:${state}`;
+    const saved = await this.redis.getJson<{ userId: string; platform: Platform; codeVerifier?: string }>(key);
+    if (!saved || saved.platform !== platform) {
+      throw new BadRequestException('Invalid or expired OAuth state.');
+    }
+    await this.redis.del(key);
+
+    const connector = this.registry.get(platform);
+    if (!(connector instanceof GenericOAuthConnector)) {
+      throw new BadRequestException(`${platform} does not use OAuth.`);
+    }
+    const tokens = await connector.exchangeCode(code, saved.codeVerifier);
+
+    await this.prisma.socialConnection.upsert({
+      where: {
+        userId_platform_externalAccountId: {
+          userId: saved.userId,
+          platform,
+          externalAccountId: tokens.externalAccountId,
+        },
+      },
+      update: {
+        displayName: tokens.displayName ?? platform,
+        accessTokenEncrypted: this.crypto.encrypt(tokens.accessToken),
+        refreshTokenEncrypted: tokens.refreshToken ? this.crypto.encrypt(tokens.refreshToken) : null,
+        expiresAt: tokens.expiresAt ?? null,
+        scopes: tokens.scopes ?? [],
+      },
+      create: {
+        userId: saved.userId,
+        platform,
+        externalAccountId: tokens.externalAccountId,
+        displayName: tokens.displayName ?? platform,
+        accessTokenEncrypted: this.crypto.encrypt(tokens.accessToken),
+        refreshTokenEncrypted: tokens.refreshToken ? this.crypto.encrypt(tokens.refreshToken) : null,
+        expiresAt: tokens.expiresAt ?? null,
+        scopes: tokens.scopes ?? [],
+      },
+    });
+    return { userId: saved.userId };
   }
 
   /** Connect a real Bluesky account via handle + app password (AT Protocol). */

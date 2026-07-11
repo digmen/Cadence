@@ -9,8 +9,17 @@ export interface OAuthTokens {
   scopes?: string[];
 }
 
+export interface PublishMedia {
+  data: Buffer;
+  mimeType: string;
+  altText?: string;
+  kind: 'image' | 'video';
+}
+
 export interface PublishPayload {
   content: string;
+  /** Attached media (image now; video is a follow-up). */
+  media?: PublishMedia[];
   mediaUrls?: string[];
 }
 

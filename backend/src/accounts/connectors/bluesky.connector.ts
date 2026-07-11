@@ -2,6 +2,7 @@ import { Logger } from '@nestjs/common';
 import type { Platform } from '@prisma/client';
 import type {
   OAuthTokens,
+  PublishMedia,
   PublishPayload,
   PublishResult,
   SocialConnector,
@@ -9,6 +10,15 @@ import type {
 
 const PDS = 'https://bsky.social';
 const MAX_GRAPHEMES = 300;
+const MAX_IMAGES = 4;
+
+/** A Bluesky blob reference returned by uploadBlob. */
+interface BlobRef {
+  $type: 'blob';
+  ref: { $link: string };
+  mimeType: string;
+  size: number;
+}
 
 interface SessionResponse {
   did: string;
@@ -40,18 +50,38 @@ export class BlueskyConnector implements SocialConnector {
     throw new Error('Bluesky uses app-password auth, not OAuth code exchange.');
   }
 
+  /** Build a rich error from a failed XRPC response, capturing HTTP status + AT-Proto error name. */
+  private async fail(method: string, res: Response): Promise<never> {
+    const text = await res.text().catch(() => '');
+    let atpError: string | undefined;
+    try {
+      atpError = (JSON.parse(text) as { error?: string }).error;
+    } catch {
+      /* non-JSON body */
+    }
+    const err = new Error(`Bluesky ${method} failed (${res.status}): ${text}`) as Error & {
+      status?: number;
+      atpError?: string;
+    };
+    err.status = res.status;
+    err.atpError = atpError;
+    throw err;
+  }
+
+  /** True when Bluesky says the access token is no longer valid. It signals this as an */
+  /** `ExpiredToken` / `InvalidToken` error — often with HTTP 400, NOT 401 — so we must check both. */
+  private isExpiredToken(err: unknown): boolean {
+    const e = err as { status?: number; atpError?: string };
+    return e.status === 401 || e.atpError === 'ExpiredToken' || e.atpError === 'InvalidToken';
+  }
+
   private async xrpc<T>(method: string, body: unknown, bearer: string): Promise<T> {
     const res = await fetch(`${PDS}/xrpc/${method}`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${bearer}` },
       body: JSON.stringify(body),
     });
-    if (!res.ok) {
-      const text = await res.text().catch(() => '');
-      const err = new Error(`Bluesky ${method} failed (${res.status}): ${text}`);
-      (err as Error & { status?: number }).status = res.status;
-      throw err;
-    }
+    if (!res.ok) await this.fail(method, res);
     return (await res.json()) as T;
   }
 
@@ -84,32 +114,61 @@ export class BlueskyConnector implements SocialConnector {
     return { accessJwt: s.accessJwt, refreshJwt: s.refreshJwt };
   }
 
+  /** Upload a raw media blob (image) and return its blob reference. */
+  private async uploadBlob(data: Buffer, mimeType: string, bearer: string): Promise<BlobRef> {
+    const res = await fetch(`${PDS}/xrpc/com.atproto.repo.uploadBlob`, {
+      method: 'POST',
+      headers: { 'content-type': mimeType, authorization: `Bearer ${bearer}` },
+      body: new Uint8Array(data),
+    });
+    if (!res.ok) await this.fail('com.atproto.repo.uploadBlob', res);
+    const json = (await res.json()) as { blob: BlobRef };
+    return json.blob;
+  }
+
+  /** Build an app.bsky.embed.images embed from image media (max 4). Returns undefined if none. */
+  private async buildImageEmbed(media: PublishMedia[] | undefined, bearer: string) {
+    const images = (media ?? []).filter((m) => m.kind === 'image').slice(0, MAX_IMAGES);
+    if (images.length === 0) return undefined;
+    const uploaded = [];
+    for (const img of images) {
+      const blob = await this.uploadBlob(img.data, img.mimeType, bearer);
+      uploaded.push({ alt: img.altText ?? '', image: blob });
+    }
+    return { $type: 'app.bsky.embed.images', images: uploaded };
+  }
+
   async publish(tokens: OAuthTokens, payload: PublishPayload): Promise<PublishResult> {
     const text = payload.content.slice(0, MAX_GRAPHEMES);
     const did = tokens.externalAccountId;
     const handle = (tokens.displayName ?? '').replace(/^@/, '');
-    const record = {
-      $type: 'app.bsky.feed.post',
-      text,
-      createdAt: new Date().toISOString(),
-      langs: ['en'],
+
+    // One publish attempt with a given access token: upload blobs, then create the post record.
+    const attempt = async (accessToken: string): Promise<CreateRecordResponse> => {
+      const embed = await this.buildImageEmbed(payload.media, accessToken);
+      const record: Record<string, unknown> = {
+        $type: 'app.bsky.feed.post',
+        text,
+        createdAt: new Date().toISOString(),
+        langs: ['en'],
+      };
+      if (embed) record.embed = embed;
+      const body = { repo: did, collection: 'app.bsky.feed.post', record };
+      return this.xrpc<CreateRecordResponse>('com.atproto.repo.createRecord', body, accessToken);
     };
-    const body = { repo: did, collection: 'app.bsky.feed.post', record };
 
-    let accessToken = tokens.accessToken;
     let updatedTokens: PublishResult['updatedTokens'];
-
     let result: CreateRecordResponse;
     try {
-      result = await this.xrpc<CreateRecordResponse>('com.atproto.repo.createRecord', body, accessToken);
+      result = await attempt(tokens.accessToken);
     } catch (err) {
-      const status = (err as Error & { status?: number }).status;
-      if (status === 401 && tokens.refreshToken) {
+      // Bluesky reports an expired access token as `ExpiredToken` — frequently with HTTP 400, not
+      // 401 — on both uploadBlob and createRecord. Refresh the session and retry once.
+      if (this.isExpiredToken(err) && tokens.refreshToken) {
         this.logger.log('Bluesky access token expired — refreshing session');
         const refreshed = await this.refresh(tokens.refreshToken);
-        accessToken = refreshed.accessJwt;
         updatedTokens = { accessToken: refreshed.accessJwt, refreshToken: refreshed.refreshJwt };
-        result = await this.xrpc<CreateRecordResponse>('com.atproto.repo.createRecord', body, accessToken);
+        result = await attempt(refreshed.accessJwt);
       } else {
         throw err;
       }
@@ -117,6 +176,7 @@ export class BlueskyConnector implements SocialConnector {
 
     const rkey = result.uri.split('/').pop();
     const externalUrl = handle ? `https://bsky.app/profile/${handle}/post/${rkey}` : undefined;
-    return { externalId: result.cid, externalUrl, updatedTokens };
+    // Store the AT-URI as the external id — it's what app.bsky.feed.getPosts needs for metrics.
+    return { externalId: result.uri, externalUrl, updatedTokens };
   }
 }

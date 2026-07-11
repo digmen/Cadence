@@ -4,8 +4,12 @@ import { ConnectorRegistry } from './connectors/connector.registry';
 import { CryptoService } from '../common/crypto/crypto.service';
 import type { AppConfigService } from '../config/app-config.service';
 import type { PrismaService } from '../prisma/prisma.service';
+import type { RedisService } from '../redis/redis.service';
 
 const crypto = new CryptoService({ get: () => '0'.repeat(64) } as unknown as AppConfigService);
+// Registry builds OAuth connectors from config; empty keys keep every platform unconfigured.
+const emptyConfig = { get: () => '' } as unknown as AppConfigService;
+const redis = { setJson: jest.fn(), getJson: jest.fn(), del: jest.fn() } as unknown as RedisService;
 
 function makePrisma() {
   return {
@@ -24,7 +28,12 @@ describe('AccountsService', () => {
 
   beforeEach(() => {
     prisma = makePrisma();
-    service = new AccountsService(prisma as unknown as PrismaService, crypto, new ConnectorRegistry());
+    service = new AccountsService(
+      prisma as unknown as PrismaService,
+      crypto,
+      new ConnectorRegistry(emptyConfig),
+      redis,
+    );
   });
 
   it('creates a demo connection with an encrypted token when the connector is unconfigured', async () => {
