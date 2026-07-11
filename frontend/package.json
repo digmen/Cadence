@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@tanstack/react-query": "^5.64.1",
+    "motion": "^12.42.2",
     "next": "^15.1.6",
     "next-intl": "^3.26.3",
     "react": "^19.0.0",

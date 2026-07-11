@@ -41,6 +41,21 @@ export const PlusIcon = (p: IconProps) => (
   </Ui>
 );
 
+export const GiftIcon = (p: IconProps) => (
+  <Ui {...p}>
+    <path d="M20 12v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8" />
+    <path d="M2 7h20v5H2zM12 22V7" />
+    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+  </Ui>
+);
+
+export const CopyIcon = (p: IconProps) => (
+  <Ui {...p}>
+    <rect x="9" y="9" width="12" height="12" rx="2" />
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+  </Ui>
+);
+
 export const CloseIcon = (p: IconProps) => (
   <Ui {...p}>
     <path d="M18 6 6 18M6 6l12 12" />
@@ -94,6 +109,67 @@ export const SparkIcon = (p: IconProps) => (
 export const LayersIcon = (p: IconProps) => (
   <Ui {...p}>
     <path d="m12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5" />
+  </Ui>
+);
+
+export const HomeIcon = (p: IconProps) => (
+  <Ui {...p}>
+    <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9.5Z" />
+  </Ui>
+);
+
+export const SettingsIcon = (p: IconProps) => (
+  <Ui {...p}>
+    <circle cx="12" cy="12" r="3" />
+    <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+  </Ui>
+);
+
+export const LogOutIcon = (p: IconProps) => (
+  <Ui {...p}>
+    <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3M10 8l-4 4 4 4M6 12h11" />
+  </Ui>
+);
+
+export const ChevronDownIcon = (p: IconProps) => (
+  <Ui {...p}>
+    <path d="m6 9 6 6 6-6" />
+  </Ui>
+);
+
+export const MenuIcon = (p: IconProps) => (
+  <Ui {...p}>
+    <path d="M4 6h16M4 12h16M4 18h16" />
+  </Ui>
+);
+
+export const HeartIcon = (p: IconProps) => (
+  <Ui {...p}>
+    <path d="M12 20s-7-4.35-9.5-8.5C1 8.5 2.5 5.5 5.5 5.5c1.9 0 3.2 1.1 4 2.2.8-1.1 2.1-2.2 4-2.2 3 0 4.5 3 3 6C19 15.65 12 20 12 20Z" />
+  </Ui>
+);
+
+export const RepostIcon = (p: IconProps) => (
+  <Ui {...p}>
+    <path d="M4 9V7a2 2 0 0 1 2-2h10m-2-2 2 2-2 2M20 15v2a2 2 0 0 1-2 2H8m2 2-2-2 2-2" />
+  </Ui>
+);
+
+export const ReplyIcon = (p: IconProps) => (
+  <Ui {...p}>
+    <path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z" />
+  </Ui>
+);
+
+export const RefreshIcon = (p: IconProps) => (
+  <Ui {...p}>
+    <path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v5h-5" />
+  </Ui>
+);
+
+export const ChartIcon = (p: IconProps) => (
+  <Ui {...p}>
+    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
   </Ui>
 );
 

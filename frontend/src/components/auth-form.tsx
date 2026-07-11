@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter, Link } from '@/i18n/navigation';
 import { api, ApiError } from '@/lib/api';
 import { OAuthButtons } from './oauth-buttons';
+import { FadeIn } from './motion';
 import styles from './auth-form.module.css';
 
 export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
@@ -16,6 +17,14 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [ref, setRef] = useState<string | null>(null);
+
+  // Pick up an invite code from ?ref= (read client-side to avoid a Suspense boundary).
+  useEffect(() => {
+    if (mode !== 'register') return;
+    const code = new URLSearchParams(window.location.search).get('ref');
+    if (code) setRef(code);
+  }, [mode]);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -25,7 +34,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
       if (mode === 'login') {
         await api.login({ email, password });
       } else {
-        await api.register({ email, password, name: name || undefined, locale });
+        await api.register({ email, password, name: name || undefined, locale, ref: ref ?? undefined });
       }
       router.push('/dashboard');
       router.refresh();
@@ -42,17 +51,13 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
   }
 
   return (
-    <div className={styles.card}>
+    <FadeIn className={styles.card}>
       <div className={styles.heading}>
         <h1 className={styles.title}>{mode === 'login' ? t('loginTitle') : t('registerTitle')}</h1>
         <p className={styles.lead}>{mode === 'login' ? t('loginLead') : t('registerLead')}</p>
       </div>
 
-      <OAuthButtons />
-
-      <div className={styles.divider}>
-        <span>{t('or')}</span>
-      </div>
+      {ref && <p className={styles.invite}>{t('invited')}</p>}
 
       <form onSubmit={onSubmit} className={styles.form} noValidate>
         {mode === 'register' && (
@@ -107,6 +112,12 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
         </button>
       </form>
 
+      <div className={styles.divider}>
+        <span>{t('orContinueWith')}</span>
+      </div>
+
+      <OAuthButtons />
+
       <p className={styles.switch}>
         {mode === 'login' ? (
           <Link href="/register">{t('noAccount')}</Link>
@@ -114,6 +125,6 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
           <Link href="/login">{t('haveAccount')}</Link>
         )}
       </p>
-    </div>
+    </FadeIn>
   );
 }

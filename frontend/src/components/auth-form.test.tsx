@@ -55,6 +55,14 @@ describe('AuthForm', () => {
     expect(screen.getByRole('button', { name: 'Log in' })).toBeInTheDocument();
   });
 
+  it('puts the email form above the social-login buttons', () => {
+    renderWithProviders(<AuthForm mode="login" />);
+    const email = screen.getByLabelText('Email');
+    const oauth = screen.getByText('Continue with Google');
+    // The OAuth button should come AFTER the email field in document order.
+    expect(email.compareDocumentPosition(oauth) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('shows the name field only in register mode', () => {
     const { rerender } = renderWithProviders(<AuthForm mode="login" />);
     expect(screen.queryByLabelText('Name')).not.toBeInTheDocument();

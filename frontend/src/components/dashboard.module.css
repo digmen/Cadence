@@ -87,14 +87,39 @@
   border-color: var(--border-strong);
 }
 
+/* Card identity is a link into the platform detail page — keep it looking like content. */
+.itemLink {
+  display: grid;
+  gap: var(--space-s);
+  color: inherit;
+}
+.itemLink:hover .platform {
+  color: var(--accent-text);
+}
+
 .itemMeta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2xs);
 }
 .platform {
   font-weight: 620;
   font-size: var(--step-1);
+  transition: color var(--dur-fast) var(--ease);
+}
+.handle {
+  color: var(--fg-subtle);
+  font-size: var(--step--1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-inline-size: 9rem;
+}
+
+.skelCard {
+  block-size: 11rem;
+  border-radius: var(--radius-lg);
 }
 
 .empty {
@@ -109,4 +134,40 @@
   padding-block: var(--space-2xl);
   text-align: center;
   color: var(--fg-muted);
+}
+
+/* OAuth result banner */
+.bannerOk,
+.bannerErr {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-2xs) var(--space-s);
+  border-radius: var(--radius-md);
+  font-size: var(--step--1);
+  margin-block-end: var(--space-m);
+}
+.bannerOk {
+  background: var(--accent-subtle);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-text);
+}
+.bannerErr {
+  background: color-mix(in srgb, #ef4444 8%, transparent);
+  border: 1px solid color-mix(in srgb, #ef4444 40%, transparent);
+  color: #b91c1c;
+}
+:global([data-theme='dark']) .bannerErr {
+  color: #f87171;
+}
+.bannerClose {
+  margin-inline-start: auto;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.7;
+}
+.bannerClose:hover {
+  opacity: 1;
 }
