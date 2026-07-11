@@ -9,6 +9,7 @@ import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify
 import helmet from '@fastify/helmet';
 import cors from '@fastify/cors';
 import cookie from '@fastify/cookie';
+import multipart from '@fastify/multipart';
 import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 import { AppModule } from './app.module';
 import { registerSearchQueryRoute } from './search/search.module';
@@ -49,6 +50,8 @@ async function bootstrap(): Promise<void> {
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS', 'QUERY'],
   });
   await app.register(cookie);
+  // Post media uploads (images). Cap per-file at ~1 MB (Bluesky blob limit is ~976 KB).
+  await app.register(multipart, { limits: { fileSize: 1_000_000, files: 1 } });
 
   app.useGlobalPipes(
     new ValidationPipe({ whitelist: true, transform: true, forbidNonWhitelisted: true }),
@@ -71,7 +74,9 @@ async function bootstrap(): Promise<void> {
   app.enableShutdownHooks();
 
   const port = Number(process.env.PORT ?? 4000);
-  const host = process.env.HOST ?? '0.0.0.0';
+  // Bind dual-stack (IPv6 `::` also accepts IPv4) so both `127.0.0.1` and `::1` are served.
+  // Browsers resolve `localhost` to IPv6 `::1` first; an IPv4-only bind breaks CORS preflights.
+  const host = process.env.HOST ?? '::';
   await app.listen(port, host);
 
   const scheme = truthy(process.env.TLS_ENABLED, true) ? 'https' : 'http';

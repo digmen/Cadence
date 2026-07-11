@@ -33,6 +33,11 @@ enum PostStatus {
   failed
 }
 
+enum MediaKind {
+  image
+  video
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -43,10 +48,20 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
+  // Referral + soft-trial. Trial length is computed: createdAt + 7 base days + bonusDays.
+  // DB-generated default so the column can be added NOT NULL + UNIQUE and backfill existing rows.
+  referralCode        String    @unique @default(dbgenerated("gen_random_uuid()::text"))
+  referredById        String?
+  referredBy          User?     @relation("UserReferrals", fields: [referredById], references: [id], onDelete: SetNull)
+  referrals           User[]    @relation("UserReferrals")
+  bonusDays           Int       @default(0)
+  shareBonusClaimedAt DateTime?
+
   oauthAccounts     OAuthAccount[]
   socialConnections SocialConnection[]
   posts             Post[]
 
+  @@index([referredById])
   @@map("users")
 }
 
@@ -95,12 +110,32 @@ model Post {
   userId      String
   user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   targets     PostTarget[]
+  media       PostMedia[]
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
 
   @@index([userId])
   @@index([status, scheduledAt])
   @@map("posts")
+}
+
+/// An uploaded image/video attached to a Post. Bytes live on disk at `path`.
+model PostMedia {
+  id        String    @id @default(cuid())
+  postId    String?
+  post      Post?     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId    String
+  kind      MediaKind @default(image)
+  mimeType  String
+  path      String
+  size      Int
+  altText   String?
+  order     Int       @default(0)
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([postId])
+  @@map("post_media")
 }
 
 /// The per-account delivery of a Post to a specific connected platform.
@@ -116,6 +151,12 @@ model PostTarget {
   externalUrl  String?
   error        String?
   publishedAt  DateTime?
+
+  // Engagement metrics (refreshed from the platform; Bluesky via app.bsky.feed.getPosts).
+  likeCount    Int?
+  repostCount  Int?
+  replyCount   Int?
+  metricsAt    DateTime?
 
   @@index([postId])
   @@map("post_targets")

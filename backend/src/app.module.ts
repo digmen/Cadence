@@ -19,6 +19,7 @@ import { SearchModule } from './search/search.module';
 import { GrpcModule } from './grpc/grpc.module';
 import { AccountsModule } from './accounts/accounts.module';
 import { PostsModule } from './posts/posts.module';
+import { ReferralsModule } from './referrals/referrals.module';
 import { CryptoModule } from './common/crypto/crypto.module';
 
 @Module({
@@ -44,6 +45,7 @@ import { CryptoModule } from './common/crypto/crypto.module';
     GrpcModule,
     AccountsModule,
     PostsModule,
+    ReferralsModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

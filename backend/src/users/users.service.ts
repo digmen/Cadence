@@ -2,7 +2,10 @@ import { Injectable } from '@nestjs/common';
 import { OAuthProvider, Prisma, User } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 
-export type PublicUser = Pick<User, 'id' | 'email' | 'name' | 'avatarUrl' | 'locale' | 'createdAt'>;
+export type PublicUser = Pick<
+  User,
+  'id' | 'email' | 'name' | 'avatarUrl' | 'locale' | 'createdAt' | 'bonusDays'
+>;
 
 const PUBLIC_SELECT = {
   id: true,
@@ -11,6 +14,7 @@ const PUBLIC_SELECT = {
   avatarUrl: true,
   locale: true,
   createdAt: true,
+  bonusDays: true,
 } satisfies Prisma.UserSelect;
 
 @Injectable()
