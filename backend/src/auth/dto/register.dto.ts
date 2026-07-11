@@ -18,4 +18,10 @@ export class RegisterDto {
   @IsOptional()
   @IsIn(['en', 'ru'])
   locale?: 'en' | 'ru';
+
+  /** Referral code from an invite link (?ref=…). Credits both the new user and the referrer. */
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  ref?: string;
 }

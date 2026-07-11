@@ -3,11 +3,13 @@ import * as argon2 from 'argon2';
 import { AuthService } from './auth.service';
 import { UsersService } from '../users/users.service';
 import { TokenService } from './token.service';
+import { ReferralsService } from '../referrals/referrals.service';
 
 describe('AuthService', () => {
   let service: AuthService;
   let users: jest.Mocked<Pick<UsersService, 'findByEmail' | 'findById' | 'createLocal'>>;
   let tokens: jest.Mocked<Pick<TokenService, 'issue'>>;
+  let referrals: jest.Mocked<Pick<ReferralsService, 'applyReferralOnSignup'>>;
 
   const tokenPair = { accessToken: 'a', refreshToken: 'r' };
 
@@ -18,7 +20,12 @@ describe('AuthService', () => {
       createLocal: jest.fn(),
     };
     tokens = { issue: jest.fn().mockResolvedValue(tokenPair) };
-    service = new AuthService(users as unknown as UsersService, tokens as unknown as TokenService);
+    referrals = { applyReferralOnSignup: jest.fn().mockResolvedValue(undefined) };
+    service = new AuthService(
+      users as unknown as UsersService,
+      tokens as unknown as TokenService,
+      referrals as unknown as ReferralsService,
+    );
   });
 
   describe('register', () => {

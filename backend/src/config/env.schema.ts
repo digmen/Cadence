@@ -38,6 +38,48 @@ export const envSchema = z.object({
   GITHUB_CLIENT_SECRET: z.string().optional().default(''),
   FACEBOOK_CLIENT_ID: z.string().optional().default(''),
   FACEBOOK_CLIENT_SECRET: z.string().optional().default(''),
+
+  // Where uploaded post media (images) are stored on disk.
+  MEDIA_DIR: z.string().default('./uploads'),
+
+  // Base URL the platform OAuth callbacks redirect back to (this API).
+  OAUTH_REDIRECT_BASE: z.string().default('http://localhost:4000'),
+
+  // Social publishing connectors (per platform). Blank = platform stays demo until keys are added.
+  X_CLIENT_ID: z.string().optional().default(''),
+  X_CLIENT_SECRET: z.string().optional().default(''),
+  LINKEDIN_CLIENT_ID: z.string().optional().default(''),
+  LINKEDIN_CLIENT_SECRET: z.string().optional().default(''),
+  TIKTOK_CLIENT_ID: z.string().optional().default(''),
+  TIKTOK_CLIENT_SECRET: z.string().optional().default(''),
+  YOUTUBE_CLIENT_ID: z.string().optional().default(''),
+  YOUTUBE_CLIENT_SECRET: z.string().optional().default(''),
+  // Meta app powers Facebook, Instagram and Threads connectors.
+  META_APP_ID: z.string().optional().default(''),
+  META_APP_SECRET: z.string().optional().default(''),
+}).superRefine((env, ctx) => {
+  // In production, refuse to boot with the insecure development defaults or weak secrets. These
+  // are fine for local dev but catastrophic if shipped, so fail fast with a clear message.
+  if (env.NODE_ENV !== 'production') return;
+
+  const devSecrets = new Set(['dev-access-secret-change-me', 'dev-refresh-secret-change-me']);
+  const weak = (v: string) => v.length < 32 || devSecrets.has(v);
+  if (weak(env.JWT_ACCESS_SECRET)) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['JWT_ACCESS_SECRET'],
+      message: 'JWT_ACCESS_SECRET must be ≥32 chars and not a dev default in production.' });
+  }
+  if (weak(env.JWT_REFRESH_SECRET)) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['JWT_REFRESH_SECRET'],
+      message: 'JWT_REFRESH_SECRET must be ≥32 chars and not a dev default in production.' });
+  }
+  if (env.JWT_ACCESS_SECRET === env.JWT_REFRESH_SECRET) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['JWT_REFRESH_SECRET'],
+      message: 'JWT access and refresh secrets must differ.' });
+  }
+  if (/^0{64}$/.test(env.ENCRYPTION_KEY)) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['ENCRYPTION_KEY'],
+      message: 'ENCRYPTION_KEY must not be the all-zero dev default in production.' });
+  }
 });
 
 export type Env = z.infer<typeof envSchema>;

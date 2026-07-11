@@ -2,6 +2,7 @@ import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/co
 import * as argon2 from 'argon2';
 import { User } from '@prisma/client';
 import { UsersService } from '../users/users.service';
+import { ReferralsService } from '../referrals/referrals.service';
 import { TokenService, TokenPair } from './token.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
@@ -11,6 +12,7 @@ export class AuthService {
   constructor(
     private readonly users: UsersService,
     private readonly tokens: TokenService,
+    private readonly referrals: ReferralsService,
   ) {}
 
   /** Hash a password with argon2id. */
@@ -29,6 +31,7 @@ export class AuthService {
       name: dto.name,
       locale: dto.locale,
     });
+    await this.referrals.applyReferralOnSignup(user.id, dto.ref);
     const tokens = await this.tokens.issue(user);
     return { user, tokens };
   }
