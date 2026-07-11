@@ -1,0 +1,64 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1rem, 6vh, 5rem) var(--space-m) var(--space-m);
+  overflow-y: auto;
+  background: rgba(9, 9, 11, 0.5);
+  backdrop-filter: blur(2px);
+  animation: fade var(--dur-fast) var(--ease);
+}
+
+.dialog {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 34rem;
+  animation: rise var(--dur-med) var(--ease);
+}
+
+/* The Composer renders its own .card panel; the close button floats over it. */
+.close {
+  position: absolute;
+  inset-block-start: var(--space-s);
+  inset-inline-end: var(--space-s);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fg-subtle);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+.close:hover {
+  background: var(--surface-hover);
+  color: var(--fg);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .dialog {
+    animation: none;
+  }
+}

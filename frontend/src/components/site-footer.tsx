@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { BrandMark } from './brand-mark';
 import styles from './site-footer.module.css';
 
@@ -14,12 +15,46 @@ export function SiteFooter() {
           <span className={styles.year}>© {year}</span>
         </div>
         <p className={styles.meta}>
-          <span>{t('privacy')}</span>
+          <Link href="/about" className={styles.link}>
+            {t('about')}
+          </Link>
+          <span className={styles.dot} aria-hidden="true">
+            ·
+          </span>
+          <Link href="/developers" className={styles.link}>
+            {t('developers')}
+          </Link>
+          <span className={styles.dot} aria-hidden="true">
+            ·
+          </span>
+          <Link href="/pricing" className={styles.link}>
+            {t('pricing')}
+          </Link>
+          <span className={styles.dot} aria-hidden="true">
+            ·
+          </span>
+          <Link href="/privacy" className={styles.link}>
+            {t('privacy')}
+          </Link>
+          <span className={styles.dot} aria-hidden="true">
+            ·
+          </span>
+          <Link href="/terms" className={styles.link}>
+            {t('terms')}
+          </Link>
           <span className={styles.dot} aria-hidden="true">
             ·
           </span>
           <span>
-            {t('by')} <strong>{t('brand')}</strong>
+            {t('by')}{' '}
+            <a
+              href="https://github.com/digmen"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.link}
+            >
+              <strong>{t('brand')}</strong>
+            </a>
           </span>
         </p>
       </div>

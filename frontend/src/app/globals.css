@@ -240,6 +240,40 @@ svg {
   color: var(--bg);
 }
 
+/* ── Scrollbars ── */
+/* Themed, unobtrusive scrollbars in both light and dark. The thumb sits inside a transparent
+   track (via a same-as-bg border) so it reads as a slim rounded pill and thickens on hover. */
+:root {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: var(--border-strong) transparent;
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: var(--radius-full);
+  border: 3px solid var(--bg);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--fg-subtle);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Smooth in-page anchoring, but never fight users who prefer reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -334,6 +368,11 @@ svg {
   font-size: var(--step-0);
   border-radius: var(--radius-md);
 }
+.btn--sm {
+  padding: 0.4rem 0.7rem;
+  font-size: var(--step--2);
+  border-radius: var(--radius-sm);
+}
 .btn--block {
   width: 100%;
 }
@@ -384,6 +423,32 @@ svg {
   box-shadow: 0 0 0 3px var(--accent-subtle);
 }
 
+/* ── Skeleton shimmer (loading placeholders) ── */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--surface-hover), transparent);
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
+}
+
 /* ── Section rhythm ── */
 .eyebrow {
   display: inline-flex;
@@ -394,6 +459,37 @@ svg {
   font-size: var(--step--2);
   font-weight: 620;
   color: var(--fg-muted);
+}
+
+/* ── Motion polish: pointer-capable, tablet & up only (phones stay still) ── */
+@media (min-width: 48rem) and (hover: hover) {
+  .btn {
+    will-change: transform;
+  }
+  .btn--primary:hover,
+  .btn--secondary:hover {
+    transform: translateY(-1px);
+  }
+  .btn--primary:active,
+  .btn--secondary:active {
+    transform: translateY(0);
+  }
+  .card {
+    transition:
+      transform var(--dur-med) var(--ease),
+      box-shadow var(--dur-med) var(--ease),
+      border-color var(--dur-med) var(--ease);
+  }
+  a,
+  .badge,
+  .input {
+    transition:
+      color var(--dur-fast) var(--ease),
+      background-color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease),
+      box-shadow var(--dur-fast) var(--ease),
+      transform var(--dur-fast) var(--ease);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

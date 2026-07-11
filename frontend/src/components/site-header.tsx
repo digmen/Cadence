@@ -14,16 +14,22 @@ export function SiteHeader() {
           <BrandLockup />
         </Link>
         <nav className={styles.nav} aria-label="Primary">
-          <div className={styles.controls}>
-            <LocaleSwitcher />
-            <ThemeToggle />
-          </div>
+          <Link href="/guide" className={styles.link}>
+            {t('guide')}
+          </Link>
+          <Link href="/pricing" className={styles.link}>
+            {t('pricing')}
+          </Link>
           <Link href="/login" className={styles.link}>
             {t('login')}
           </Link>
           <Link href="/register" className="btn btn--primary">
             {t('register')}
           </Link>
+          <div className={styles.controls}>
+            <ThemeToggle />
+            <LocaleSwitcher />
+          </div>
         </nav>
       </div>
     </header>

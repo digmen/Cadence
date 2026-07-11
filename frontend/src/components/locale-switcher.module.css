@@ -1,8 +1,10 @@
 .group {
   display: inline-flex;
+  gap: 2px;
+  padding: 3px;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
+  /* Rounded shell with rounded inner segments — a pill-in-pill, matching the design language. */
+  border-radius: var(--radius-full);
 }
 
 .group[data-pending='true'] {
@@ -13,16 +15,19 @@
   font: inherit;
   font-size: var(--step--1);
   font-weight: 600;
-  min-inline-size: 2.1rem;
+  min-inline-size: 2rem;
   text-align: center;
-  padding: 0.3rem 0.5rem;
+  padding: 0.25rem 0.6rem;
   background: transparent;
   color: var(--fg-muted);
   border: 0;
+  border-radius: var(--radius-full);
   cursor: pointer;
-}
-.item:hover {
-  background: var(--surface-2);
+  /* No hover background on the language toggle (by design); only a smooth color/bg shift
+     when the active segment changes. */
+  transition:
+    color var(--dur-med) var(--ease),
+    background-color var(--dur-med) var(--ease);
 }
 
 .active {

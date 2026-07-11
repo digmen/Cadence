@@ -1,0 +1,208 @@
+.shell {
+  display: flex;
+  flex: 1 0 auto;
+  min-height: 100dvh;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  inline-size: 15rem;
+  block-size: 100dvh;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-s);
+  border-inline-end: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+.brand {
+  color: var(--fg);
+  padding: var(--space-2xs) var(--space-2xs) var(--space-s);
+}
+.brand:hover {
+  opacity: 0.85;
+}
+.newBtn {
+  margin-block-end: var(--space-2xs);
+  /* Keep the icon + label tight together and centred as one group (justify-content: center from
+     .btn). A slightly smaller gap makes "+ Новый пост" read as a single balanced unit. */
+  gap: var(--space-3xs);
+}
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: 0.58rem 0.7rem;
+  border-radius: var(--radius-md);
+  color: var(--fg-muted);
+  font-size: var(--step--1);
+  font-weight: 540;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+.navItem:hover {
+  background: var(--surface-hover);
+  color: var(--fg);
+  text-decoration: none;
+}
+.navItemActive,
+.navItemActive:hover {
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+}
+
+/* ── Main column ── */
+.mainCol {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  min-block-size: 3.75rem;
+  padding-inline: var(--space-m);
+  border-block-end: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(180%) blur(12px);
+}
+.topLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-inline-size: 0;
+}
+.pageTitle {
+  font-size: var(--step-1);
+  font-weight: 640;
+  letter-spacing: -0.02em;
+}
+.topRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+.trialPill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--accent-border);
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+  font-size: var(--step--2);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.trialPill:hover {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  text-decoration: none;
+}
+/* Keep the top bar uncluttered on phones — the pill lives on the referrals page too. */
+@media (max-width: 30rem) {
+  .trialPill {
+    display: none;
+  }
+}
+/* Brand in the top bar: shown on mobile (sidebar hidden), hidden on desktop to avoid duplication. */
+.topBrand {
+  color: var(--fg);
+  display: none;
+}
+.topBrand:hover {
+  opacity: 0.85;
+}
+@media (max-width: 60rem) {
+  .topBrand {
+    display: inline-flex;
+  }
+  /* On mobile the brand carries the identity, so drop the redundant section title. */
+  .pageTitle {
+    display: none;
+  }
+}
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+.iconBtn:hover {
+  background: var(--surface-hover);
+  color: var(--fg);
+}
+.menuBtn {
+  display: none;
+}
+
+.content {
+  flex: 1;
+  padding: var(--space-l) var(--space-m);
+}
+.contentInner {
+  max-inline-size: 60rem;
+  margin-inline: auto;
+}
+
+.loading {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 60dvh;
+  color: var(--fg-muted);
+}
+
+.scrim {
+  display: none;
+}
+
+/* ── Mobile: sidebar becomes a drawer ── */
+@media (max-width: 60rem) {
+  .sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 40;
+    transform: translateX(-100%);
+    transition: transform var(--dur-med) var(--ease);
+    box-shadow: var(--shadow-lg);
+  }
+  .sidebarOpen {
+    transform: translateX(0);
+  }
+  .menuBtn {
+    display: inline-flex;
+  }
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgba(9, 9, 11, 0.45);
+  }
+}

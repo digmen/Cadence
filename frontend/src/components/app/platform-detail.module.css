@@ -1,0 +1,189 @@
+.wrap {
+  display: grid;
+  gap: var(--space-m);
+  max-width: 46rem;
+}
+
+.back {
+  color: var(--fg-muted);
+  font-size: var(--step--1);
+  font-weight: 560;
+  width: fit-content;
+}
+.back:hover {
+  color: var(--fg);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+}
+.glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3.6rem;
+  block-size: 3.6rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+  color: var(--fg);
+  flex: none;
+}
+.headMeta {
+  flex: 1;
+  min-width: 12rem;
+  display: grid;
+  gap: 0.2rem;
+}
+.title {
+  font-size: var(--step-2);
+  font-weight: 660;
+  letter-spacing: -0.02em;
+}
+.statusOk {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--accent-text);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+.handle {
+  color: var(--fg-muted);
+  font-weight: 520;
+}
+.statusOff {
+  color: var(--fg-subtle);
+  font-size: var(--step--1);
+}
+.headActions {
+  flex: none;
+}
+
+.card {
+  padding: var(--space-m);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: var(--space-s);
+}
+.cardTitle {
+  font-size: var(--step-1);
+  font-weight: 640;
+}
+.intro {
+  color: var(--fg-muted);
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-s);
+}
+.step {
+  display: flex;
+  gap: var(--space-s);
+  align-items: flex-start;
+}
+.num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.7rem;
+  block-size: 1.7rem;
+  border-radius: var(--radius-full);
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-border);
+  font-size: var(--step--2);
+  font-weight: 660;
+}
+.stepText {
+  padding-block-start: 0.15rem;
+  line-height: 1.55;
+}
+.stepText code,
+.intro code {
+  font-size: 0.9em;
+  padding: 0.08em 0.35em;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.copyGrid {
+  display: grid;
+  gap: var(--space-2xs);
+}
+.copyField {
+  display: grid;
+  gap: 0.2rem;
+}
+.copyLabel {
+  font-size: var(--step--2);
+  font-weight: 600;
+  color: var(--fg-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.copyRow {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-3xs);
+}
+.copyValue {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  font-size: var(--step--1);
+}
+.copyBtn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.copyBtn:hover {
+  background: var(--surface-hover);
+  color: var(--fg);
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+.note {
+  font-size: var(--step--2);
+  color: var(--fg-subtle);
+}
+
+.skelHead {
+  block-size: 3.6rem;
+  border-radius: var(--radius-lg);
+}
+.skelBody {
+  block-size: 18rem;
+  border-radius: var(--radius-lg);
+}
