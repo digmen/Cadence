@@ -32,7 +32,7 @@ export interface PublishResult {
 
 /**
  * Contract every platform integration implements. Real connectors wrap the platform's
- * OAuth (or app-password) + publishing APIs; see .claude/skills/add-social-connector.
+ * OAuth (or app-password) + publishing APIs — see the Bluesky connector for a full example.
  */
 export interface SocialConnector {
   readonly platform: Platform;

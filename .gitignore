@@ -47,3 +47,7 @@ Thumbs.db
 
 # Docker volumes (if bind-mounted locally)
 .data/
+
+# Local agent/editor instructions (not for the public repo)
+CLAUDE.md
+.claude/

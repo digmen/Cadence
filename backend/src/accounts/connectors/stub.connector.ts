@@ -9,8 +9,8 @@ import type {
 /**
  * Reference/stub connector used for every platform until a real one is written.
  * It is NOT configured (no credentials), so the accounts flow falls back to a clearly-labelled
- * demo connection. Replace per-platform by implementing SocialConnector — see
- * .claude/skills/add-social-connector.
+ * demo connection. Replace per-platform by implementing SocialConnector (see the Bluesky
+ * connector for a full example).
  */
 export class StubConnector implements SocialConnector {
   constructor(
